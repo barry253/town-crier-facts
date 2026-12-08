@@ -158,7 +158,12 @@ function rebuildLandmarksIndex() {
 function validateFactFileName(file) {
   if (!file || typeof file !== 'string') throw new Error('Missing file');
   if (!file.endsWith('.json')) throw new Error('Only JSON fact files are allowed');
-  if (file.includes('/') || file.includes('\\') || file.includes('..')) throw new Error('Invalid file path');
+  if (file.includes('\\') || file.includes('..')) throw new Error('Invalid file path');
+  const parts = file.split('/');
+  if (parts.some((p) => !p)) throw new Error('Invalid file path');
+  // Review-mode FACTS_DIR instances have one level of subfolders (counties/);
+  // production facts/ is flat, so only allow a subfolder segment in review mode.
+  if (parts.length > 2 || (parts.length === 2 && !reviewMode)) throw new Error('Invalid file path');
 }
 
 function safeFactFile(file) {
@@ -205,30 +210,53 @@ function rebuildIndex() {
 }
 
 // Review-mode stand-in for facts-index.json: built live from FACTS_DIR's
-// top-level *.json files (subfolders like counties/ and _tmp-regen/ are
-// skipped — readdirSync + the .json filter already excludes them).
+// top-level *.json files plus one level of subfolders (counties/) — other
+// subfolders like _tmp-regen/ are still skipped since only 'counties' is scanned.
 function buildReviewIndex() {
-  const files = fs.readdirSync(factsDir).filter(f => f.endsWith('.json'));
-  return files.map((file) => {
+  const topFiles = fs.readdirSync(factsDir).filter(f => f.endsWith('.json'));
+  let countyFiles = [];
+  try {
+    countyFiles = fs.readdirSync(path.join(factsDir, 'counties'))
+      .filter(f => f.endsWith('.json'))
+      .map(f => `counties/${f}`);
+  } catch { /* no counties/ subfolder (e.g. production facts/) */ }
+  const files = [...topFiles, ...countyFiles];
+
+  let needsAttention = new Set();
+  try {
+    needsAttention = new Set(
+      fs.readFileSync(path.join(factsDir, 'needs-attention.txt'), 'utf8')
+        .split('\n').map(s => s.trim()).filter(Boolean)
+    );
+  } catch { /* no needs-attention.txt */ }
+
+  const rows = files.map((file) => {
     try {
       const json = JSON.parse(fs.readFileSync(path.join(factsDir, file), 'utf8'));
       const facts = summarizeFacts(file, null, json);
+      const slug = json.slug || file.replace(/^counties\//, '').replace(/\.json$/, '');
+      const changed = Array.isArray(json.review?.changed) ? json.review.changed : [];
       return {
         file,
         place: json.place || '',
         town: json.town || '',
         state: json.state || json.region || '',
         region: json.region || '',
-        slug: json.slug || file.replace(/\.json$/, ''),
+        slug,
         factCount: facts.length,
         badCount: facts.filter(f => f.worst === 'bad').length,
         warningCount: facts.filter(f => f.worst === 'warning').length,
         weakCount: facts.filter(f => f.worst === 'weak').length,
+        needsAttention: changed.length > 0 || needsAttention.has(slug),
       };
     } catch {
-      return { file, place: file, town: file, state: '', region: '', slug: file.replace(/\.json$/, ''), factCount: 0, badCount: 0, warningCount: 0, weakCount: 0 };
+      const slug = file.replace(/^counties\//, '').replace(/\.json$/, '');
+      return { file, place: file, town: file, state: '', region: '', slug, factCount: 0, badCount: 0, warningCount: 0, weakCount: 0, needsAttention: needsAttention.has(slug) };
     }
   });
+
+  rows.sort((a, b) => (b.needsAttention - a.needsAttention) || a.file.localeCompare(b.file));
+  return rows;
 }
 
 function loadIndex() {
