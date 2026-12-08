@@ -422,6 +422,28 @@
       `;
       el.appendChild(imgSection);
 
+      // ── Review metadata (checker verdict + before/after changes) ───────────
+      if (json.review && typeof json.review === 'object') {
+        const rev = json.review;
+        const revSection = document.createElement('div');
+        revSection.className = 'image-section';
+        const changedRows = (Array.isArray(rev.changed) ? rev.changed : []).map(c => `
+          <tr>
+            <td style="padding:4px 8px;vertical-align:top">${esc(String(c.id ?? ''))}</td>
+            <td style="padding:4px 8px;vertical-align:top;color:#b33">${esc(c.old ?? '')}</td>
+            <td style="padding:4px 8px;vertical-align:top;color:#2a7">${c.new == null ? '<em>(removed)</em>' : esc(c.new)}</td>
+            <td style="padding:4px 8px;vertical-align:top;color:#666">${esc(c.reason ?? '')}</td>
+          </tr>`).join('');
+        revSection.innerHTML = `
+          <h3>Review: ${esc(rev.checker || 'unknown')} — verdict: ${esc(rev.verdict || 'unknown')}</h3>
+          ${changedRows ? `<table style="width:100%;font-size:13px;border-collapse:collapse">
+            <tr><th style="text-align:left;padding:4px 8px">id</th><th style="text-align:left;padding:4px 8px">old</th><th style="text-align:left;padding:4px 8px">new</th><th style="text-align:left;padding:4px 8px">reason</th></tr>
+            ${changedRows}
+          </table>` : '<div style="font-size:13px;color:#666">No changes.</div>'}
+        `;
+        el.appendChild(revSection);
+      }
+
       // Image preview logic
       const imgEl = imgSection.querySelector('#imgPreview');
       const placeholderEl = imgSection.querySelector('#imgPlaceholder');

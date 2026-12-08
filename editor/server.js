@@ -6,7 +6,8 @@ const { spawnSync, spawn } = require('child_process');
 const readline = require('readline');
 
 const repoRoot = path.resolve(__dirname, '..');
-const factsDir = path.join(repoRoot, 'facts');
+const factsDir = process.env.FACTS_DIR ? path.resolve(process.env.FACTS_DIR) : path.join(repoRoot, 'facts');
+const reviewMode = !!process.env.FACTS_DIR;
 const indexPath = path.join(repoRoot, 'facts-index.json');
 const landmarksDir = path.join(repoRoot, 'landmarks');
 const landmarksIndexPath = path.join(repoRoot, 'landmarks-index.json');
@@ -189,6 +190,10 @@ function writeFactFile(file, json) {
 }
 
 function rebuildIndex() {
+  // build-index.js hardcodes repoRoot/facts + repoRoot/facts-index.json, so
+  // it must never run against a FACTS_DIR review instance — it would rebuild
+  // the production index, not anything scoped to this review directory.
+  if (reviewMode) return 'skipped (review mode)';
   const result = spawnSync('node', ['scripts/build-index.js'], {
     cwd: repoRoot,
     encoding: 'utf8',
@@ -199,8 +204,44 @@ function rebuildIndex() {
   return result.stdout.trim();
 }
 
+// Review-mode stand-in for facts-index.json: built live from FACTS_DIR's
+// top-level *.json files (subfolders like counties/ and _tmp-regen/ are
+// skipped — readdirSync + the .json filter already excludes them).
+function buildReviewIndex() {
+  const files = fs.readdirSync(factsDir).filter(f => f.endsWith('.json'));
+  return files.map((file) => {
+    try {
+      const json = JSON.parse(fs.readFileSync(path.join(factsDir, file), 'utf8'));
+      const facts = summarizeFacts(file, null, json);
+      return {
+        file,
+        place: json.place || '',
+        town: json.town || '',
+        state: json.state || json.region || '',
+        region: json.region || '',
+        slug: json.slug || file.replace(/\.json$/, ''),
+        factCount: facts.length,
+        badCount: facts.filter(f => f.worst === 'bad').length,
+        warningCount: facts.filter(f => f.worst === 'warning').length,
+        weakCount: facts.filter(f => f.worst === 'weak').length,
+      };
+    } catch {
+      return { file, place: file, town: file, state: '', region: '', slug: file.replace(/\.json$/, ''), factCount: 0, badCount: 0, warningCount: 0, weakCount: 0 };
+    }
+  });
+}
+
 function loadIndex() {
+  if (reviewMode) return buildReviewIndex();
   return JSON.parse(fs.readFileSync(indexPath, 'utf8'));
+}
+
+function blockInReviewMode(res) {
+  if (reviewMode) {
+    res.status(403).json({ ok: false, error: 'review mode: this action is disabled on a FACTS_DIR review instance' });
+    return true;
+  }
+  return false;
 }
 
 function buildImageMetaCache() {
@@ -499,6 +540,7 @@ async function runPublishFlow(send) {
 }
 
 app.post('/api/publish', async (req, res) => {
+  if (blockInReviewMode(res)) return;
   if (publishInProgress) {
     return res.status(409).json({ ok: false, error: 'A publish is already in progress.' });
   }
@@ -526,6 +568,7 @@ app.post('/api/publish', async (req, res) => {
 // request (see /api/town/resync-kokoro, which only appends to pending-
 // kokoro.jsonl and doesn't publish anything) actually gets processed.
 app.post('/api/publish-and-synthesize', async (req, res) => {
+  if (blockInReviewMode(res)) return;
   if (publishInProgress) {
     return res.status(409).json({ ok: false, error: 'A publish is already in progress.' });
   }
@@ -576,6 +619,7 @@ app.post('/api/publish-and-synthesize', async (req, res) => {
 // (from a New Town publish or an earlier un-drained resync request) so
 // repeated clicks don't pile up redundant lines.
 app.post('/api/town/resync-kokoro', (req, res) => {
+  if (blockInReviewMode(res)) return;
   try {
     const file = req.body?.file;
     if (!file || typeof file !== 'string' || !/^[a-z0-9-]+\.json$/.test(file)) {
@@ -642,6 +686,7 @@ function computeTownSlug(townName, state) {
 }
 
 app.post('/api/town/new', (req, res) => {
+  if (blockInReviewMode(res)) return;
   const { townName, state } = req.body || {};
   if (!townName || !state) throw new Error('townName and state are required');
   const slug = computeTownSlug(townName, state);
@@ -671,6 +716,7 @@ app.post('/api/town/new', (req, res) => {
 });
 
 app.post('/api/town/generate', async (req, res) => {
+  if (blockInReviewMode(res)) return;
   const { townName, state } = req.body || {};
   if (!townName || !state) throw new Error('townName and state are required');
   if (townActionInProgress) {
@@ -721,6 +767,7 @@ app.post('/api/town/generate', async (req, res) => {
 });
 
 app.post('/api/town/stub', (req, res) => {
+  if (blockInReviewMode(res)) return;
   const { townName, state, county, region: regionInput, country: countryInput } = req.body || {};
   if (!townName || !state) throw new Error('townName and state are required');
   const slug = computeTownSlug(townName, state);
@@ -765,6 +812,7 @@ app.get('/api/landmarks/:state/:file', (req, res) => {
 });
 
 app.post('/api/landmark/save', (req, res) => {
+  if (blockInReviewMode(res)) return;
   const { state, file, landmarkId, commentaryTemplate, reviewStatus, reviewNotes } = req.body || {};
   const fullPath = safeLandmarkFile(state, file);
   const json = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
@@ -786,6 +834,7 @@ app.post('/api/landmark/save', (req, res) => {
 });
 
 app.post('/api/landmark/review', (req, res) => {
+  if (blockInReviewMode(res)) return;
   const { state, file, landmarkId, status, notes } = req.body || {};
   const fullPath = safeLandmarkFile(state, file);
   const json = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
@@ -1155,6 +1204,7 @@ app.post('/api/image/save-focus', (req, res) => {
 });
 
 app.post('/api/image/reset-focus', (req, res) => {
+  if (blockInReviewMode(res)) return;
   try {
     const { file } = req.body || {};
     if (!file) return res.status(400).json({ ok:false, error:'missing file' });
@@ -1168,6 +1218,7 @@ app.post('/api/image/reset-focus', (req, res) => {
 });
 
 app.post('/api/image/suggest', (req, res) => {
+  if (blockInReviewMode(res)) return;
   try {
     const { file } = req.body || {};
     if (!file) return res.status(400).json({ ok:false, error:'missing file' });
@@ -1180,6 +1231,7 @@ app.post('/api/image/suggest', (req, res) => {
 });
 
 app.post('/api/image/build', (req, res) => {
+  if (blockInReviewMode(res)) return;
   try {
     const { file, imageUrl, imageAttribution } = req.body || {};
     if (!file) return res.status(400).json({ ok:false, error:'missing file' });
