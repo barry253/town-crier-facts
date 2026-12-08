@@ -8,90 +8,21 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Henderson_County%2C_Illinois"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.citydirectory.us/village-henderson-illinois.html"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://roadsidethoughts.com/il/henderson-xx-knox-profile.htm"
+      "url": "https://en.wikipedia.org/wiki/Henderson%2C_Illinois"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Henderson village takes its name from Henderson County, which was itself named for Richard Henderson of the Transylvania Company.",
+      "text": "Henderson is a small village located in the northwestern part of Knox County, Illinois.",
       "sourceSentenceIds": [
-        1
+        1,
+        3
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Henderson_County%2C_Illinois",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "Historical records show Henderson once operated a post office and railroad service in 1895.",
-      "sourceSentenceIds": [
-        8
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://roadsidethoughts.com/il/henderson-xx-knox-profile.htm",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "The village is listed in federal geographic databases such as FIPS‑55 and GNIS, confirming its official status.",
-      "sourceSentenceIds": [
-        5
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://roadsidethoughts.com/il/henderson-xx-knox-profile.htm",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
-    },
-    {
-      "id": 4,
-      "text": "Henderson falls under Knox County’s jurisdiction, with local matters handled by a town hall rather than a city council.",
-      "sourceSentenceIds": [
-        10
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.citydirectory.us/village-henderson-illinois.html",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
-    },
-    {
-      "id": 5,
-      "text": "Henderson County, where the village is located, was formed in 1841 after separating from Warren County.",
-      "sourceSentenceIds": [
-        15
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Henderson_County%2C_Illinois",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Henderson%2C_Illinois"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/henderson-illinois.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.438,
-    "y": 0.499
-  }
+  ]
 }

@@ -8,107 +8,77 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Montgomery_County%2C_Georgia"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.usacitiesonline.com/gacountymontgomery.htm"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://kids.kiddle.co/Montgomery,_Georgia"
+      "url": "https://en.wikipedia.org/wiki/Montgomery%2C_Georgia"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Montgomery County was named in honor of Revolutionary War general Richard Montgomery, who died in 1775 while trying to capture Quebec City.",
+      "text": "Montgomery is believed to be the site of an early settlement founded by three British baronet brothers before 1733.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Montgomery_County%2C_Georgia",
-      "category": "people",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Montgomery%2C_Georgia"
     },
     {
       "id": 2,
-      "text": "The settlement that became Montgomery was founded by three British brothers—William, James, and Robert Montgomery—who arrived in the area in the early 1800s.",
+      "text": "The Montgomery brothers received a land grant in 1677 but lost it after failing to maintain a permanent settlement.",
+      "sourceSentenceIds": [
+        3,
+        4
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Montgomery%2C_Georgia"
+    },
+    {
+      "id": 3,
+      "text": "Poor location and disease eventually forced the founding brothers of Montgomery to move to the more established Virginia Colony.",
+      "sourceSentenceIds": [
+        4,
+        5
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Montgomery%2C_Georgia"
+    },
+    {
+      "id": 4,
+      "text": "Montgomery occupies a neck of land bordered by the tidal Vernon, Moon, and Burnside rivers.",
+      "sourceSentenceIds": [
+        8
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Montgomery%2C_Georgia"
+    },
+    {
+      "id": 5,
+      "text": "The name of the original settlement lives on through Montgomery, as well as Old Montgomery Road and Montgomery Street.",
+      "sourceSentenceIds": [
+        6
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Montgomery%2C_Georgia"
+    },
+    {
+      "id": 6,
+      "text": "Montgomery serves as a suburb within the larger Savannah metropolitan area.",
       "sourceSentenceIds": [
         2
       ],
       "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://kids.kiddle.co/Montgomery,_Georgia",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "After Arthur Lott's Plantation served as the first county seat, Mount Vernon was officially designated the new seat in 1813.",
-      "sourceSentenceIds": [
-        10,
-        19
-      ],
-      "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Montgomery_County%2C_Georgia",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Montgomery County was created on December 19, 1793, carved out of the southern portion of Washington County, Georgia.",
-      "sourceSentenceIds": [
-        9
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Montgomery_County%2C_Georgia",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "In 1801, the southern part of Montgomery was split off to form Tattnall County, reshaping the region’s borders.",
-      "sourceSentenceIds": [
-        11
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Montgomery_County%2C_Georgia",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "Because of its pine barrens and poor soil, Montgomery never developed the cotton plantation culture that dominated much of Georgia.",
-      "sourceSentenceIds": [
-        24
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Montgomery_County%2C_Georgia",
-      "category": "economy",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Montgomery%2C_Georgia"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/montgomery-georgia.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.792,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Michael Rivera",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montgomery_County_Courthouse_(Mount_Vernon,_Georgia).jpg"
-  }
+  ]
 }

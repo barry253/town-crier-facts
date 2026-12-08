@@ -8,109 +8,66 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Randolph_County%2C_Missouri"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.citydirectory.us/city-randolph-missouri.html"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.pbs.org/video/randolph-county-f6wxdj/"
+      "url": "https://en.wikipedia.org/wiki/Randolph%2C_Missouri"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Randolph County, organized January 22 1829, was named after Senator John Randolph of Roanoke, Virginia.",
+      "text": "Randolph is a city in Clay County that sits right on the banks of the Missouri River.",
       "sourceSentenceIds": [
-        2,
-        23
+        1,
+        5
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Randolph_County%2C_Missouri",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Randolph%2C_Missouri"
     },
     {
       "id": 2,
-      "text": "Huntsville serves as the county seat of Randolph County, Missouri.",
+      "text": "Kansas City completely surrounds Randolph on all land borders and also sits on the opposite side of the river.",
       "sourceSentenceIds": [
-        22
+        2,
+        6
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Randolph_County%2C_Missouri",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Randolph%2C_Missouri"
     },
     {
       "id": 3,
-      "text": "Randolph County sits at the heart of Little Dixie, a region famed for its Southern heritage.",
-      "sourceSentenceIds": [
-        28
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Randolph_County%2C_Missouri",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
-    },
-    {
-      "id": 4,
-      "text": "The county is the birthplace of General Omar Bradley, the last of America’s nine five‑star generals.",
-      "sourceSentenceIds": [
-        29
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Randolph_County%2C_Missouri",
-      "category": "people",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "In the late 1800s, the Faessler Brothers of Moberly invented a pioneering steam engine and boiler.",
+      "text": "Early names for Randolph included Randolph Heights and East Kansas City.",
       "sourceSentenceIds": [
         3
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.pbs.org/video/randolph-county-f6wxdj/",
-      "category": "economy",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Randolph%2C_Missouri"
     },
     {
-      "id": 6,
-      "text": "The Missouri River borders Randolph County to the west, offering a prominent natural landmark.",
+      "id": 4,
+      "text": "Randolph is zoned to Topping Elementary School, Maple Park Middle School, and Winnetonka High School.",
       "sourceSentenceIds": [
-        9
+        20
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.citydirectory.us/city-randolph-missouri.html",
-      "category": "nature",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Randolph%2C_Missouri"
+    },
+    {
+      "id": 5,
+      "text": "Missouri State Auditor Susan Montee cited Randolph in 2010 for funding over 73 percent of its budget from traffic violations.",
+      "sourceSentenceIds": [
+        21
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Randolph%2C_Missouri"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/randolph-missouri.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.667,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Kbh3rd",
-    "license": "CC BY 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Randolph_County_Missouri_courthouse_20151004-134.jpg"
-  }
+  ]
 }

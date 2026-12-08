@@ -8,94 +8,53 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Labette_County%2C_Kansas"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://visitlabette.com/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://labettecounty.com/labette-co-history"
+      "url": "https://en.wikipedia.org/wiki/Labette%2C_Kansas"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Labette County, located in Southeast Kansas, was officially founded in 1867 during the post‑Civil War expansion of the state.",
+      "text": "Labette was named for Pierre Labette, who was a pioneer settler in the area.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Labette%2C_Kansas"
+    },
+    {
+      "id": 2,
+      "text": "The current town of Labette was founded in 1870.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Labette_County%2C_Kansas",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The county takes its name from LaBette Creek, the second‑largest creek that winds NNW‑SSE from Parsons to Chetopa.",
-      "sourceSentenceIds": [
-        2
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://labettecounty.com/labette-co-history",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Labette%2C_Kansas"
     },
     {
       "id": 3,
-      "text": "LaBette Creek itself honors Pierre LaBette, a French‑Canadian fur trapper who settled along the Neosho River and married into the Osage tribe in the 1830s and 1840s.",
+      "text": "Labette once served as a station on the Missouri\u2013Kansas\u2013Texas Railroad.",
       "sourceSentenceIds": [
         3
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://labettecounty.com/labette-co-history",
-      "category": "people",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Labette%2C_Kansas"
     },
     {
-      "id": 5,
-      "text": "Labette County sits in Southeast Kansas, where natural scenery and historic sites blend together.",
+      "id": 4,
+      "text": "Labette is a city located within Labette County in the state of Kansas.",
       "sourceSentenceIds": [
-        8
+        4
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://visitlabette.com/",
-      "category": "nature",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "The county’s landscape includes scenic trails, sparkling lakes, and a historic downtown that reflects its heritage.",
-      "sourceSentenceIds": [
-        9
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://visitlabette.com/",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "editorial_filler"
+      "source": "https://en.wikipedia.org/wiki/Labette%2C_Kansas"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/labette-kansas.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.6,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "usacetulsa",
-    "license": "CC BY 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Big_Hill_Lake,_Labette_County,_Kansas.jpg"
-  }
+  ]
 }

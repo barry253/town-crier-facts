@@ -8,83 +8,31 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Linn_County%2C_Kansas"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://washingtoncountyks.gov/our-county/linn/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.cityoflinnks.com/visit"
+      "url": "https://en.wikipedia.org/wiki/Linn%2C_Kansas"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Linn was originally called Summit, named for its position at the highest point of the Missouri Pacific Railroad line.",
+      "text": "Linn is a city located in Washington County, Kansas.",
       "sourceSentenceIds": [
-        1,
-        13
+        1
       ],
       "sourceLabels": [
-        "Web source 1",
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://washingtoncountyks.gov/our-county/linn/",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Linn%2C_Kansas"
     },
     {
       "id": 2,
-      "text": "Linn’s early economy grew around dairying, with local farms producing milk for the surrounding region.",
+      "text": "The first post office in Linn was established in January 1878.",
       "sourceSentenceIds": [
-        3
+        2
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.cityoflinnks.com/visit",
-      "category": "economy",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "The city has a tradition of religious life, with several historic churches serving as community centers.",
-      "sourceSentenceIds": [
-        3
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://www.cityoflinnks.com/visit",
-      "category": "culture",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Community improvements in Linn have included the development of parks and public spaces that encourage local gatherings.",
-      "sourceSentenceIds": [
-        3
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://www.cityoflinnks.com/visit",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
+      "source": "https://en.wikipedia.org/wiki/Linn%2C_Kansas"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/linn-kansas.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.27,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "g Todd Comer",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Linn_County_Kansas_Courthouse.jpg"
-  }
+  ]
 }

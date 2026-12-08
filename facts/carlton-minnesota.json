@@ -8,93 +8,76 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Carlton_County%2C_Minnesota"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://grokipedia.com/page/carlton_minnesota"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.carltoncountymn.gov/434/History"
+      "url": "https://en.wikipedia.org/wiki/Carlton%2C_Minnesota"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Carlton County, established in 1857, was named after Reuben B. Carlton, a pioneer blacksmith and Minnesota state senator.",
+      "text": "Carlton serves as the county seat for Carlton County, Minnesota.",
       "sourceSentenceIds": [
-        5
+        2
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/carlton_minnesota",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Carlton%2C_Minnesota"
     },
     {
       "id": 2,
-      "text": "Carlton's early economy centered on rail transportation, a key junction for freight and passengers, while logging relied heavily on the railroads to move timber.",
+      "text": "The Northern Pacific Railroad finished a stretch of track linking Duluth to St. Paul through this area in 1870.",
       "sourceSentenceIds": [
-        10
+        1
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/carlton_minnesota",
-      "category": "economy",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Carlton%2C_Minnesota"
     },
     {
       "id": 3,
-      "text": "After the 1918 Cloquet Fire, which devastated much of Carlton County but spared the town of Carlton, the region recovered in the 1920s.",
+      "text": "Early workmen lived in temporary shacks at a site soon known as Northern Pacific Junction before the city was incorporated.",
       "sourceSentenceIds": [
-        12
+        4,
+        5
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/carlton_minnesota",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Carlton%2C_Minnesota"
     },
     {
       "id": 4,
-      "text": "The Saint Louis River flows east‑southeast through the county, discharging into Lake Superior.",
+      "text": "Carlton takes its name from former State Senator Reuben B. Carlton.",
       "sourceSentenceIds": [
-        20
+        6
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Carlton_County%2C_Minnesota",
-      "category": "nature",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Carlton%2C_Minnesota"
     },
     {
       "id": 5,
-      "text": "Carlton, the county seat of Carlton County, sits on the Saint Louis River and serves as the region's administrative hub.",
+      "text": "The city of Carlton absorbed the neighboring city of Thomson in 2015 following a vote by residents of both cities.",
       "sourceSentenceIds": [
-        15
+        7
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Carlton_County%2C_Minnesota",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Carlton%2C_Minnesota"
+    },
+    {
+      "id": 6,
+      "text": "Carlton celebrates an annual event called Carlton Daze, which is usually held in late July.",
+      "sourceSentenceIds": [
+        21
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Carlton%2C_Minnesota"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/carlton-minnesota.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.63,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Myotus",
-    "license": "CC BY 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carlton_County_Courthouse,_Carlton,_Minnesota-03.jpg"
-  }
+  ]
 }

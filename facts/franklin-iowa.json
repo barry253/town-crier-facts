@@ -8,98 +8,83 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Franklin_County%2C_Iowa"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.usacitiesonline.com/iacountyfranklin.htm"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.citydirectory.us/city-franklin-iowa.html"
+      "url": "https://en.wikipedia.org/wiki/Franklin%2C_Iowa"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Franklin County was organized on January 15, 1851, and named after the American polymath Benjamin Franklin.",
+      "text": "Franklin is noted for its stone and brick Federal architecture, which is uncommon to see in Iowa.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Franklin%2C_Iowa"
+    },
+    {
+      "id": 2,
+      "text": "The city of Franklin takes its name from Benjamin Franklin.",
+      "sourceSentenceIds": [
+        9
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Franklin%2C_Iowa"
+    },
+    {
+      "id": 3,
+      "text": "Franklin's early growth was aided by its position on the Chicago, Burlington and Quincy Railroad.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Franklin_County%2C_Iowa",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The county seat, Hampton, hosts the historic Franklin County Courthouse, built in 1891 and listed on the National Register in 1976.",
-      "sourceSentenceIds": [
-        4,
-        9
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Franklin_County%2C_Iowa",
-      "category": "landmark",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "Every mid‑July, the Franklin County Fair turns the west side of Hampton into a five‑day celebration featuring rodeo, concerts, and figure‑8 races.",
-      "sourceSentenceIds": [
-        26,
-        27,
-        28,
-        29,
-        30
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Franklin_County%2C_Iowa",
-      "category": "culture",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Franklin%2C_Iowa"
     },
     {
       "id": 4,
-      "text": "The fairgrounds also house the Franklin County Historical Museum, a turn‑of‑the‑century village called Pleasant Hill with old‑west shows and music.",
+      "text": "Farmers and German immigrants began populating Franklin, then known as Franklin Centre, in the late 1830s.",
       "sourceSentenceIds": [
-        2
+        5
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Franklin_County%2C_Iowa",
-      "category": "culture",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Franklin%2C_Iowa"
     },
     {
       "id": 5,
-      "text": "Grandpa's Farm on the fairgrounds demonstrates every phase of farming, from draft‑horse‑powered implements to antique tractors and steam engines.",
+      "text": "The first schoolhouse in Franklin was built on the Cruickshank farm in 1839.",
       "sourceSentenceIds": [
-        2
+        6
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Franklin_County%2C_Iowa",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Franklin%2C_Iowa"
+    },
+    {
+      "id": 6,
+      "text": "Methodists constructed the first church in Franklin in 1842.",
+      "sourceSentenceIds": [
+        12
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Franklin%2C_Iowa"
     }
   ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/franklin-iowa.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.51,
-    "y": 0.5
-  },
+  "imageUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Franklin_iowa.jpg&width=1920",
   "imageAttribution": {
-    "author": "PopePompus",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FranklinCountyIowaPop2020.png"
+    "author": "Billwhittaker (talk)",
+    "authorUrl": "https://en.wikipedia.org/wiki/User:Billwhittaker",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franklin_iowa.jpg"
   }
 }

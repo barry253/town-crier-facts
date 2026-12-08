@@ -8,108 +8,84 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Dutchess_County%2C_New_York"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://newyorkmillsny.gov/about/history/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.newyorkmillslibrary.org/local-library-history/history-of-new-york-mills"
+      "url": "https://en.wikipedia.org/wiki/New_York_Mills%2C_New_York"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "New York Mills feels safe because its streets are named after familiar people and landmarks.",
+      "text": "New York Mills was named for the textile factories that once served as the backbone of the local economy.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://newyorkmillsny.gov/about/history/",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "editorial_filler"
+      "source": "https://en.wikipedia.org/wiki/New_York_Mills%2C_New_York"
     },
     {
       "id": 2,
-      "text": "The Walcotts paid $239.07 to cover land and water rights for the early factory.",
+      "text": "Benjamin Stuart Walcott established the first textile mill in New York Mills in 1808.",
       "sourceSentenceIds": [
-        6
+        3,
+        15
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.newyorkmillslibrary.org/local-library-history/history-of-new-york-mills",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/New_York_Mills%2C_New_York"
     },
     {
       "id": 3,
-      "text": "Sauquoit Creek powered the first factories built in New York Mills for fifty years.",
+      "text": "New York Mills attracted a mosaic of Welsh, French-Canadian, Polish, Syro-Lebanese, and Italian workers during the nineteenth and early twentieth centuries.",
       "sourceSentenceIds": [
-        7
+        12
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.newyorkmillslibrary.org/local-library-history/history-of-new-york-mills",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/New_York_Mills%2C_New_York"
     },
     {
       "id": 4,
-      "text": "Cheever deeded land for a canal, tail race, and a blacksmith shop near the creek.",
+      "text": "Polish residents of New York Mills led textile strikes in 1912 and 1916 that were considered among the most successful in the nation.",
       "sourceSentenceIds": [
-        8
+        2
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.newyorkmillslibrary.org/local-library-history/history-of-new-york-mills",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/New_York_Mills%2C_New_York"
     },
     {
       "id": 5,
-      "text": "New York Mills hosted New York State’s first cotton factory, a wooden structure that burned in 1828.",
+      "text": "New York Mills was a hotbed of abolitionism in the antebellum years and sent many residents to the Civil War.",
       "sourceSentenceIds": [
-        10
+        13
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.newyorkmillslibrary.org/local-library-history/history-of-new-york-mills",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/New_York_Mills%2C_New_York"
     },
     {
       "id": 6,
-      "text": "The village library moved from its 1930 one‑room building to a beautiful stone structure in 1973.",
+      "text": "The Middle Mill Historic District in New York Mills was listed on the National Register of Historic Places in 1976.",
       "sourceSentenceIds": [
-        30
+        19
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://newyorkmillsny.gov/about/history/",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/New_York_Mills%2C_New_York"
     }
   ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/new-york-mills-new-york.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.469,
-    "y": 0.5
-  },
+  "imageUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Mill_3.jpg&width=1920",
   "imageAttribution": {
-    "author": "Anthony22",
-    "license": "CC BY-SA 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fun_at_the_Dutchess_County_Fair_August_21,_2012.jpg"
+    "author": "Dclemens1971",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Dclemens1971",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mill_3.jpg"
   }
 }

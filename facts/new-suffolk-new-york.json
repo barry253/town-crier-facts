@@ -8,67 +8,54 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Suffolk_County%2C_New_York"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.eastlongisland.com/new-suffolk/history/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.allplaces.us/z/11956"
+      "url": "https://en.wikipedia.org/wiki/New_Suffolk%2C_New_York"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "New Suffolk was known in the 17th century as Booth's Neck, reflecting its early New England heritage.",
+      "text": "New Suffolk claims to be the first submarine base in the United States, hosting several early vessels between 1899 and 1905.",
       "sourceSentenceIds": [
-        11
+        1
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.eastlongisland.com/new-suffolk/history/",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/New_Suffolk%2C_New_York"
     },
     {
       "id": 2,
-      "text": "Railroad cars were loaded at the Main Street dock and carted to the right‑of‑way by farmers who received free passage to New York for their labor.",
+      "text": "The USS Holland, the first commissioned submarine in the U.S. Navy, was based here at the Holland Torpedo Boat Station.",
       "sourceSentenceIds": [
-        12
+        1,
+        2
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.eastlongisland.com/new-suffolk/history/",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/New_Suffolk%2C_New_York"
     },
     {
       "id": 3,
-      "text": "A monument commemorating the centennial of this historic event was placed at the park beach on April 8, 2000.",
+      "text": "The historic submarine base in New Suffolk was located on First Street between Main and King Streets.",
       "sourceSentenceIds": [
-        13
+        3
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.eastlongisland.com/new-suffolk/history/",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/New_Suffolk%2C_New_York"
+    },
+    {
+      "id": 4,
+      "text": "The Holland Torpedo Boat Company, which operated in New Suffolk, changed its name to Electric Boat during the early 1900s.",
+      "sourceSentenceIds": [
+        4
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/New_Suffolk%2C_New_York"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/new-suffolk-new-york.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.313,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Ronald Diel",
-    "license": "CC BY-SA 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montauk_01.jpg"
-  }
+  ]
 }

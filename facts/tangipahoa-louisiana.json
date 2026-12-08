@@ -8,102 +8,53 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Tangipahoa_Parish%2C_Louisiana"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.tangitourism.com/About-Us/History"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.tangihistory.org/"
+      "url": "https://en.wikipedia.org/wiki/Tangipahoa%2C_Louisiana"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Tangipahoa Parish was named after the Tangipahoa River and the historic Tangipahoa Native American people of this area.",
+      "text": "Tangipahoa takes its name from the Tangipahoa Native American tribe.",
+      "sourceSentenceIds": [
+        1
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tangipahoa%2C_Louisiana"
+    },
+    {
+      "id": 2,
+      "text": "NFL player Michael Jackson served as the mayor of Tangipahoa from 2009 through 2012.",
       "sourceSentenceIds": [
         2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Tangipahoa_Parish%2C_Louisiana",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The parish was founded in March 1869 when its boundaries were fixed by legislative law.",
-      "sourceSentenceIds": [
-        6
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.tangitourism.com/About-Us/History",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Tangipahoa%2C_Louisiana"
     },
     {
       "id": 3,
-      "text": "The coming of the railroad in the mid‑1800s sparked development, with businesses clustering along the Illinois Central line.",
+      "text": "Tangipahoa is a village located within Tangipahoa Parish in Louisiana.",
       "sourceSentenceIds": [
-        15
+        3
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.tangitourism.com/About-Us/History",
-      "category": "economy",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Tangipahoa%2C_Louisiana"
     },
     {
       "id": 4,
-      "text": "The Tangipahoa Historical Society preserves and promotes the parish’s unique and diverse history and culture.",
+      "text": "Tangipahoa is near the historic Camp Moore site.",
       "sourceSentenceIds": [
-        4
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://www.tangihistory.org/",
-      "category": "culture",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "Hammond is the largest city in Tangipahoa Parish, while Amite City serves as the parish seat.",
-      "sourceSentenceIds": [
-        23
+        7
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Tangipahoa_Parish%2C_Louisiana",
-      "category": "people",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "Tangipahoa is one of the Florida Parishes, a region once part of West Florida.",
-      "sourceSentenceIds": [
-        28
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Tangipahoa_Parish%2C_Louisiana",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Tangipahoa%2C_Louisiana"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/tangipahoa-louisiana.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.48,
-    "y": 0.5
-  }
+  ]
 }

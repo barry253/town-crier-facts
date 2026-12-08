@@ -8,113 +8,76 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Cochise_County%2C_Arizona"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.explorecochise.com/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.cochisecountyhistoricalsociety.org/"
+      "url": "https://en.wikipedia.org/wiki/Cochise%2C_Arizona"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Cochise County takes its name from the Chiricahua Apache chief Cochise, the only Arizona county named after an Indian.",
-      "sourceSentenceIds": [
-        5,
-        23
-      ],
-      "sourceLabels": [
-        "Wikipedia",
-        "Web source 2"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Cochise_County%2C_Arizona",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The Cochise County Historical Society, founded in 1966 and incorporated in 1968, preserves the county’s past through research and publications.",
+      "text": "Cochise was created in the 1880s alongside the Southern Pacific Railroad to serve as a stop for coal and water.",
       "sourceSentenceIds": [
         1,
         4
       ],
       "sourceLabels": [
-        "Web source 2",
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.cochisecountyhistoricalsociety.org/",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Cochise%2C_Arizona"
+    },
+    {
+      "id": 2,
+      "text": "Big Nose Kate, the famed sidekick of Doc Holliday, lived in Cochise while working at the local hotel in 1899.",
+      "sourceSentenceIds": [
+        6
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Cochise%2C_Arizona"
     },
     {
       "id": 3,
-      "text": "Bisbee serves as the county seat, while Sierra Vista is the most populous city in Cochise County.",
+      "text": "Cochise is an unincorporated community located within Cochise County, Arizona.",
       "sourceSentenceIds": [
-        24
+        3
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Cochise_County%2C_Arizona",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
+      "source": "https://en.wikipedia.org/wiki/Cochise%2C_Arizona"
     },
     {
       "id": 4,
-      "text": "Cochise County includes the Sierra Vista‑Douglas metropolitan statistical area, linking two key regional hubs.",
+      "text": "The town of Cochise is home to several historic locations from its early days.",
       "sourceSentenceIds": [
-        25
+        2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Cochise_County%2C_Arizona",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
+      "source": "https://en.wikipedia.org/wiki/Cochise%2C_Arizona"
     },
     {
       "id": 5,
-      "text": "The county borders southwestern New Mexico and the northwestern Mexican state of Sonora, placing it at a tri‑border crossroads.",
+      "text": "Cochise has a semi-arid climate, which is abbreviated as BSk on climate maps.",
       "sourceSentenceIds": [
-        26
+        9
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Cochise_County%2C_Arizona",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
+      "source": "https://en.wikipedia.org/wiki/Cochise%2C_Arizona"
     },
     {
       "id": 6,
-      "text": "Douglas’s Southern Pacific Railroad Depot, now a landmark, once ferried passengers and freight across the desert.",
+      "text": "The nearby Willcox Playa and the Cochise Train Robbery are both notable parts of the area's history.",
       "sourceSentenceIds": [
-        8
+        7
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.explorecochise.com/",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Cochise%2C_Arizona"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/cochise-arizona.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.41,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Mike Lewis",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kartchner_Big_Room.jpg"
-  }
+  ]
 }

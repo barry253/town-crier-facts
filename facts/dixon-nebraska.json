@@ -8,112 +8,64 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Dixon_County%2C_Nebraska"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://communityhistoryarchives.com/places/dixon-county-historical-society/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://grokipedia.com/page/dixon_nebraska"
+      "url": "https://en.wikipedia.org/wiki/Dixon%2C_Nebraska"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Dixon was named for an early settler family known as the Dixons, who laid out the town in 1858.",
+      "text": "Dixon took its name from Dixon County, which was named for a pioneer settler.",
       "sourceSentenceIds": [
-        6,
-        7
+        1
       ],
       "sourceLabels": [
-        "Wikipedia",
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Dixon_County%2C_Nebraska",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Dixon%2C_Nebraska"
     },
     {
       "id": 2,
-      "text": "The Pacific Short Line Railroad cut through Dixon County in 1890, spurring rapid growth and linking the town to Sioux City.",
+      "text": "The railroad platted the village of Dixon in 1890.",
       "sourceSentenceIds": [
-        18,
-        20,
-        21
+        2
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/dixon_nebraska",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Dixon%2C_Nebraska"
     },
     {
       "id": 3,
-      "text": "The Dixon County Historical Society, founded in 1964, digitizes local newspapers, preserving over 25,000 pages for public exploration.",
+      "text": "Dixon was officially incorporated as a village in 1893.",
       "sourceSentenceIds": [
-        1,
-        3,
-        12
+        6
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://communityhistoryarchives.com/places/dixon-county-historical-society/",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Dixon%2C_Nebraska"
     },
     {
       "id": 4,
-      "text": "Dixon’s grain elevator can store 1,406,917 bushels, making it one of the largest in Nebraska.",
+      "text": "Dixon is a village located within Dixon County in the state of Nebraska.",
       "sourceSentenceIds": [
-        15
+        3
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/dixon_nebraska",
-      "category": "economy",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Dixon%2C_Nebraska"
     },
     {
       "id": 5,
-      "text": "The Missouri River lies about 15 miles east of Dixon, shaping the region’s floodplain and sediment deposition.",
+      "text": "Dixon is part of the Sioux City Metropolitan Statistical Area spanning Iowa, Nebraska, and South Dakota.",
       "sourceSentenceIds": [
-        8
+        4
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/dixon_nebraska",
-      "category": "nature",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "Dixon County was organized in 1858 after the 1854 treaty ceded land from the Omaha and Ponca tribes to the U.S.",
-      "sourceSentenceIds": [
-        22
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://grokipedia.com/page/dixon_nebraska",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Dixon%2C_Nebraska"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/dixon-nebraska.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.7,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Ammodramus",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dixon_County,_Nebraska_courthouse_from_N.JPG"
-  }
+  ]
 }

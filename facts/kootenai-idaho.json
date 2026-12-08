@@ -8,82 +8,78 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Kootenai_County%2C_Idaho"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://cityofkootenai.org/history/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://cityofkootenai.org/"
+      "url": "https://en.wikipedia.org/wiki/Kootenai%2C_Idaho"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Kootenai County was founded in 1864 and takes its name from the Kootenai tribe that once roamed the area.",
+      "text": "Kootenai is a city located within Bonner County in the state of Idaho.",
+      "sourceSentenceIds": [
+        1
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kootenai%2C_Idaho"
+    },
+    {
+      "id": 2,
+      "text": "Kootenai is positioned at coordinates forty-eight degrees north and one hundred sixteen degrees west.",
       "sourceSentenceIds": [
         2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Kootenai_County%2C_Idaho",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The Mullan Road was constructed through the area in 1859 with the route originally running on the southern side of Coeur d'Alene Lake.",
-      "sourceSentenceIds": [
-        6
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Kootenai_County%2C_Idaho",
-      "category": "transport",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Kootenai%2C_Idaho"
     },
     {
       "id": 3,
-      "text": "In 1899 the Ellersick family moved their sawmill from Minnesota to a railroad spur near Kootenai, and the surrounding community grew into the town that bears their name.",
+      "text": "The racial makeup of Kootenai is predominantly White, with small percentages of Native American and Asian residents.",
       "sourceSentenceIds": [
-        1,
-        5
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://cityofkootenai.org/history/",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "A county government was not immediately organized as a result of lack of significant settlement in the region.",
-      "sourceSentenceIds": [
-        27
+        4
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Kootenai_County%2C_Idaho",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Kootenai%2C_Idaho"
+    },
+    {
+      "id": 4,
+      "text": "The median age for residents living in Kootenai is approximately thirty-four years old.",
+      "sourceSentenceIds": [
+        6,
+        12
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kootenai%2C_Idaho"
+    },
+    {
+      "id": 5,
+      "text": "Kootenai maintains a balanced gender distribution, with an equal split of fifty percent male and female residents.",
+      "sourceSentenceIds": [
+        8
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kootenai%2C_Idaho"
+    },
+    {
+      "id": 6,
+      "text": "The average household size in Kootenai is roughly two and a half people.",
+      "sourceSentenceIds": [
+        5,
+        11
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Kootenai%2C_Idaho"
     }
   ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/kootenai-idaho.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.81,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Nancy Reilly Young",
-    "license": "CC BY-SA 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kootenai_County_Courthouse-CDA-ID.jpg"
-  }
+  "imageUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Kootenaisunrise3.jpg&width=1920"
 }

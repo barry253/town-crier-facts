@@ -8,110 +8,64 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Walworth_County%2C_Wisconsin"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.gowalco.com/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://walcohistory.org/about-us-our-history/"
+      "url": "https://en.wikipedia.org/wiki/Walworth%2C_Wisconsin"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Walworth County was created in 1836 from Wisconsin Territory and organized in 1839.",
+      "text": "Walworth is home to Kikkoman's first American factory, which opened in 1972.",
       "sourceSentenceIds": [
-        18
+        1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Walworth_County%2C_Wisconsin",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Walworth%2C_Wisconsin"
     },
     {
       "id": 2,
-      "text": "Elkhorn serves as the county seat of Walworth County.",
-      "sourceSentenceIds": [
-        17
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Walworth_County%2C_Wisconsin",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "location_description"
-    },
-    {
-      "id": 3,
-      "text": "The Walworth County Historical Society, incorporated August 29, 1904, preserves the county’s rich history.",
-      "sourceSentenceIds": [
-        13
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://walcohistory.org/about-us-our-history/",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Its 1906 report noted a collection of books, pamphlets, maps, and relics.",
+      "text": "Kikkoman was the first Japanese company to open a factory within the United States.",
       "sourceSentenceIds": [
         2
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://walcohistory.org/about-us-our-history/",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Walworth%2C_Wisconsin"
     },
     {
-      "id": 5,
-      "text": "Tourism fuels Walworth County’s economy, drawing visitors to beaches, historic Delavan, and Lake Geneva shops.",
+      "id": 3,
+      "text": "The Wisconsin and Southern Railroad operates a daily freight train that passes by Walworth.",
       "sourceSentenceIds": [
-        21,
-        9
-      ],
-      "sourceLabels": [
-        "Wikipedia",
-        "Web source 1"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Walworth_County%2C_Wisconsin",
-      "category": "economy",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "The University of Wisconsin‑Whitewater, located in Walworth County, is a major regional university.",
-      "sourceSentenceIds": [
-        20
+        3
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Walworth_County%2C_Wisconsin",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Walworth%2C_Wisconsin"
+    },
+    {
+      "id": 4,
+      "text": "Walworth is a village located within Walworth County in the state of Wisconsin.",
+      "sourceSentenceIds": [
+        5
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Walworth%2C_Wisconsin"
+    },
+    {
+      "id": 5,
+      "text": "Walworth operates two public schools for its local students.",
+      "sourceSentenceIds": [
+        26
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Walworth%2C_Wisconsin"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/walworth-wisconsin.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.773,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Corey Coyle",
-    "license": "CC BY 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Walworth_County_Courthouse_-_panoramio.jpg"
-  }
+  ]
 }

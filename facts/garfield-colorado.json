@@ -8,97 +8,53 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Garfield_County%2C_Colorado"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.garfieldcountyco.gov/about-garfield-county/garfield-county-history/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://uscountyhistorybooksdirectoryandlookup.com/states/co/garfield-county-history/"
+      "url": "https://en.wikipedia.org/wiki/Garfield%2C_Colorado"
     }
   ],
   "facts": [
     {
-      "id": 1,
-      "text": "Garfield County, Colorado was founded February 10, 1883, and named in honor of President James A. Garfield.",
+      "id": 2,
+      "text": "The Monarch Mountain ski and snowboard area serves as a major landmark near Garfield.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Garfield%2C_Colorado"
+    },
+    {
+      "id": 3,
+      "text": "Garfield sits along the high mountain terrain of the famous Monarch Pass.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Garfield%2C_Colorado"
+    },
+    {
+      "id": 4,
+      "text": "The Garfield community covers a total land area of about two hundred eighteen acres.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Garfield_County%2C_Colorado",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "Before settlers, the Ute people—especially the Parianuche and White River bands—called the area home.",
-      "sourceSentenceIds": [
-        4,
-        12,
-        13
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://uscountyhistorybooksdirectoryandlookup.com/states/co/garfield-county-history/",
-      "category": "people",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "The 1879 Meeker Incident north of the county forced the Utes onto reservations, opening the land for American settlement.",
-      "sourceSentenceIds": [
-        11
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://uscountyhistorybooksdirectoryandlookup.com/states/co/garfield-county-history/",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "In 1887 the Denver & Rio Grande Railroad reached Glenwood Springs, sparking rapid growth and commerce.",
-      "sourceSentenceIds": [
-        15,
-        28
-      ],
-      "sourceLabels": [
-        "Wikipedia",
-        "Web source 2"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Garfield_County%2C_Colorado",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Garfield%2C_Colorado"
     },
     {
       "id": 5,
-      "text": "The Frontier Historical Museum at 1001 Colorado Avenue in Glenwood Springs houses artifacts from the county’s pioneer families and industries.",
+      "text": "Garfield is recognized as a ghost town within the records of Chaffee County.",
       "sourceSentenceIds": [
-        5
+        4
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://uscountyhistorybooksdirectoryandlookup.com/states/co/garfield-county-history/",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Garfield%2C_Colorado"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/garfield-colorado.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.272,
-    "y": 0.498
-  },
-  "imageAttribution": {
-    "author": "Carol M. Highsmith",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Garfield_County_Courthouse_and_county_office_building_in_Glenwood_Springs,_Colorado_LCCN2015633571.jpg"
-  }
+  ]
 }

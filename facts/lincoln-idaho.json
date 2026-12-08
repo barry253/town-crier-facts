@@ -8,109 +8,78 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Lincoln_County%2C_Idaho"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.mapsof.net/lincoln-id"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://idaho.hometownlocator.com/id/bonneville/lincoln.cfm"
+      "url": "https://en.wikipedia.org/wiki/Lincoln%2C_Idaho"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Lincoln, Idaho sits in Lincoln County, a region named after President Abraham Lincoln.",
+      "text": "Lincoln, Idaho, was originally named Centerville.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Lincoln_County%2C_Idaho",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Lincoln%2C_Idaho"
     },
     {
       "id": 2,
-      "text": "The town lies along US 26 and US 93, two major highways that cross Idaho.",
+      "text": "Lincoln first became a separate place in 1899 when residents built a local school house for their children.",
       "sourceSentenceIds": [
-        11
+        8
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Lincoln_County%2C_Idaho",
-      "category": "transport",
-      "quality": "poor",
-      "qualityReason": "route_only"
+      "source": "https://en.wikipedia.org/wiki/Lincoln%2C_Idaho"
     },
     {
       "id": 3,
-      "text": "Lincoln County was formed in 1895 from part of Blaine County, giving Lincoln a new county context.",
+      "text": "The Utah Sugar Company bought land in Lincoln and built a factory here in 1903.",
       "sourceSentenceIds": [
-        7
+        2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Lincoln_County%2C_Idaho",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Lincoln%2C_Idaho"
     },
     {
       "id": 4,
-      "text": "The town is near Craters of the Moon National Monument, a volcanic landscape that attracts hikers.",
+      "text": "Heber C. Austin built the sugar factory in Lincoln and planted many trees throughout the area.",
       "sourceSentenceIds": [
-        12
+        3,
+        4
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Lincoln_County%2C_Idaho",
-      "category": "nature",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Lincoln%2C_Idaho"
     },
     {
       "id": 5,
-      "text": "Lincoln, Idaho is part of the Hailey Micropolitan Statistical Area, linking it to the regional economy.",
+      "text": "A Latter-day Saint branch was organized in Lincoln in 1904 and became a separate ward by 1905.",
       "sourceSentenceIds": [
-        6
+        9,
+        10
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Lincoln_County%2C_Idaho",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Lincoln%2C_Idaho"
     },
     {
       "id": 6,
-      "text": "The Sawtooth Scenic Byway, a route through Idaho’s mountains, passes close to Lincoln, offering panoramic views.",
+      "text": "Lincoln Alternative High School and the charter school Elevate Academy Idaho Falls are both located in Lincoln.",
       "sourceSentenceIds": [
-        11
+        20,
+        21
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Lincoln_County%2C_Idaho",
-      "category": "transport",
-      "quality": "poor",
-      "qualityReason": "route_only"
+      "source": "https://en.wikipedia.org/wiki/Lincoln%2C_Idaho"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/lincoln-idaho.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.23,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Tom Young",
-    "license": "CC BY-SA 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:American_Legion_Hall_in_Shoshone_Idaho.jpg"
-  }
+  ]
 }

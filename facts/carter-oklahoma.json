@@ -8,61 +8,75 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Carter_County%2C_Oklahoma"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.okhistory.org/publications/enc/entry?entry=CA064"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.travelok.com/articles/carter-county-genealogy-resources"
+      "url": "https://en.wikipedia.org/wiki/Carter%2C_Oklahoma"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Pentecostals founded the town of Carter in 1906, and it was initially named Beulah.",
+      "text": "Carter is a small town located in Beckham County, Oklahoma.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Carter%2C_Oklahoma"
+    },
+    {
+      "id": 2,
+      "text": "Carter School was founded in 1929 but was abandoned after a vote to close the school district in 2002.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.okhistory.org/publications/enc/entry?entry=CA064"
-    },
-    {
-      "id": 2,
-      "text": "The Edwards Archaeological Site near Carter was listed in the National Register of Historic Places in 1973.",
-      "sourceSentenceIds": [
-        16
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.okhistory.org/publications/enc/entry?entry=CA064"
+      "source": "https://en.wikipedia.org/wiki/Carter%2C_Oklahoma"
     },
     {
       "id": 3,
-      "text": "A gas station built of cobblestones in the early 1920s served as a local point of interest in Carter.",
+      "text": "The building that once stood here burned down in 2021.",
       "sourceSentenceIds": [
-        30
+        18
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.okhistory.org/publications/enc/entry?entry=CA064"
+      "source": "https://en.wikipedia.org/wiki/Carter%2C_Oklahoma"
     },
     {
       "id": 4,
-      "text": "Railroads were introduced in Carter County during the late 1800s and early 1900s as oil exploration grew.",
+      "text": "Every single resident of Carter lives in a rural area.",
       "sourceSentenceIds": [
-        22
+        8
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.travelok.com/articles/carter-county-genealogy-resources"
+      "source": "https://en.wikipedia.org/wiki/Carter%2C_Oklahoma"
+    },
+    {
+      "id": 5,
+      "text": "The western terminus of State Highway 55 is located at this intersection in Carter.",
+      "sourceSentenceIds": [
+        4
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Carter%2C_Oklahoma"
+    },
+    {
+      "id": 6,
+      "text": "Carter is featured in the Encyclopedia of Oklahoma History and Culture.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Carter%2C_Oklahoma"
     }
   ]
 }

@@ -8,108 +8,84 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Nassau_County%2C_New_York"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.livingplaces.com/NY/Rensselaer_County/Nassau_Village.html"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://townnassau.digitaltowpath.org:10091/content/History"
+      "url": "https://en.wikipedia.org/wiki/Nassau%2C_New_York"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Nassau Village’s name traces back to the Dutch House of Nassau, once the namesake of Long Island itself.",
+      "text": "Nassau is a town located at the southern border of Rensselaer County, New York.",
+      "sourceSentenceIds": [
+        11,
+        12
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nassau%2C_New_York"
+    },
+    {
+      "id": 2,
+      "text": "The region of Nassau was first settled around 1760.",
+      "sourceSentenceIds": [
+        13
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nassau%2C_New_York"
+    },
+    {
+      "id": 3,
+      "text": "Nassau was originally formed as the Town of Philipstown in 1806.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nassau%2C_New_York"
+    },
+    {
+      "id": 4,
+      "text": "The town changed its name to Nassau in 1808 to honor Fort Nassau, the first Dutch settlement in New York.",
+      "sourceSentenceIds": [
+        14
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Nassau%2C_New_York"
+    },
+    {
+      "id": 5,
+      "text": "The Henry Tunis Smith Farm in Nassau was listed on the National Register of Historic Places in 1975.",
       "sourceSentenceIds": [
         4
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Nassau_County%2C_New_York",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The village’s streets echo New England influence, giving its buildings a distinctly Federal style orientation.",
-      "sourceSentenceIds": [
-        13
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.livingplaces.com/NY/Rensselaer_County/Nassau_Village.html",
-      "category": "landmark",
-      "quality": "poor",
-      "qualityReason": "editorial_filler"
-    },
-    {
-      "id": 3,
-      "text": "A piano action factory established just outside Nassau Village supplied jobs for many local residents.",
-      "sourceSentenceIds": [
-        14
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.livingplaces.com/NY/Rensselaer_County/Nassau_Village.html",
-      "category": "economy",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Originally part of two affluent farms, the land was never subdivided, preserving its rural character.",
-      "sourceSentenceIds": [
-        15
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.livingplaces.com/NY/Rensselaer_County/Nassau_Village.html",
-      "category": "landmark",
-      "quality": "poor",
-      "qualityReason": "editorial_filler"
-    },
-    {
-      "id": 5,
-      "text": "On March 31, 2006, Nassau Village marked its 200th anniversary with grand celebrations.",
-      "sourceSentenceIds": [
-        28
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://townnassau.digitaltowpath.org:10091/content/History",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Nassau%2C_New_York"
     },
     {
       "id": 6,
-      "text": "Over time, alterations and demolitions have erased much of the village’s historic crossroads center.",
+      "text": "The Village of Nassau is located at the western town line, centered around the junction of US 20 and NY 203.",
       "sourceSentenceIds": [
-        25
+        30
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.livingplaces.com/NY/Rensselaer_County/Nassau_Village.html",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Nassau%2C_New_York"
     }
   ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/nassau-new-york.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.4,
-    "y": 0.5
-  },
+  "imageUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Town_Hall%2C_Nassau%2C_New_York.jpg&width=1920",
   "imageAttribution": {
-    "author": "Dicklyon",
+    "author": "Tyler A. McNeil",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:CapitalRegion",
     "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nassau_County_NY_night_aerial_from_the_west.jpg"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Town_Hall,_Nassau,_New_York.jpg"
   }
 }

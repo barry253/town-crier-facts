@@ -8,94 +8,75 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Herkimer_County%2C_New_York"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.townofherkimer.org/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://village.herkimer.ny.us/"
+      "url": "https://en.wikipedia.org/wiki/East_Herkimer%2C_New_York"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Named after General Nicholas Herkimer, a Revolutionary War hero, the town carries his legacy.",
+      "text": "East Herkimer is located in south-central Herkimer County within the southeast part of the town of Herkimer.",
+      "sourceSentenceIds": [
+        1
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/East_Herkimer%2C_New_York"
+    },
+    {
+      "id": 2,
+      "text": "West Canada Creek separates East Herkimer from the village of Herkimer to the west.",
       "sourceSentenceIds": [
         2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Herkimer_County%2C_New_York",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/East_Herkimer%2C_New_York"
     },
     {
-      "id": 2,
-      "text": "The former county jail now offers guided tours by the Herkimer County Historical Society.",
+      "id": 3,
+      "text": "The hamlet of East Herkimer sits on a bluff overlooking the Mohawk River to the south.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/East_Herkimer%2C_New_York"
+    },
+    {
+      "id": 4,
+      "text": "New York State Route 5 runs through the center of East Herkimer, connecting the village of Herkimer and Little Falls.",
+      "sourceSentenceIds": [
+        4
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/East_Herkimer%2C_New_York"
+    },
+    {
+      "id": 5,
+      "text": "Herkimer Elementary School and a stadium for high school football, soccer, and track teams are located in East Herkimer.",
       "sourceSentenceIds": [
         5
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Herkimer_County%2C_New_York",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/East_Herkimer%2C_New_York"
     },
     {
-      "id": 3,
-      "text": "Palatine German immigrants settled the area in the early 1700s, laying the town’s foundational roots.",
+      "id": 6,
+      "text": "East Herkimer is home to a plant for Utica Alloys.",
       "sourceSentenceIds": [
-        11
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.townofherkimer.org/",
-      "category": "people",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "The town spans 32 square miles, encompassing the Village of Herkimer and nearby hamlets.",
-      "sourceSentenceIds": [
-        12
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.townofherkimer.org/",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
-    },
-    {
-      "id": 5,
-      "text": "Herkimer County was formed in 1791 from Montgomery County, becoming one of New York’s earliest counties north of the Mohawk.",
-      "sourceSentenceIds": [
-        16
+        5
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Herkimer_County%2C_New_York",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/East_Herkimer%2C_New_York"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/east-herkimer-new-york.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.375,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Doug Kerr from Upstate New York",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Herkimer_County_Courthouse_Sept_09.jpg"
-  }
+  ]
 }

@@ -8,93 +8,77 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Morris_County%2C_New_Jersey"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://roxburyreview.com/3247/uncategorized/a-local-history-of-landing-port-morris/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.roxburylibrary.org/local-history"
+      "url": "https://en.wikipedia.org/wiki/Port_Morris%2C_New_Jersey"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Canal Street earned its name because the road that runs through Port Morris was once part of the historic Morris Canal.",
+      "text": "Port Morris is a historic community located in the hills of New Jersey's Skylands Region on the shores of Lake Musconetcong.",
       "sourceSentenceIds": [
-        13
+        6
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://roxburyreview.com/3247/uncategorized/a-local-history-of-landing-port-morris/",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Port_Morris%2C_New_Jersey"
     },
     {
       "id": 2,
-      "text": "South of Center Street, a former railyard once housed tracks, a roundhouse, a coal transfer station, and ample working space.",
+      "text": "Port Morris became one of the major stops along the Morris Canal after the route was completed to Newark in 1831.",
       "sourceSentenceIds": [
-        14
+        8
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://roxburyreview.com/3247/uncategorized/a-local-history-of-landing-port-morris/",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Port_Morris%2C_New_Jersey"
     },
     {
       "id": 3,
-      "text": "After the Revolutionary War, Landing and Port Morris supplied iron ore and cannonballs that helped arm George Washington’s Continental Army.",
+      "text": "The Morris Canal was originally envisioned to carry Pennsylvania coal to New York City, starting near Phillipsburg where the Delaware and Lehigh rivers meet.",
       "sourceSentenceIds": [
-        22
+        1,
+        7
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://roxburyreview.com/3247/uncategorized/a-local-history-of-landing-port-morris/",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Port_Morris%2C_New_Jersey"
     },
     {
       "id": 4,
-      "text": "The Morris Canal, completed in 1827, cut through Port Morris, linking the Passaic and Delaware rivers for freight transport.",
+      "text": "Port Morris served as a major railroad junction and the starting point of the Lackawanna Cut-Off between 1908 and 1911.",
       "sourceSentenceIds": [
-        23
+        4
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://www.roxburylibrary.org/local-history",
-      "category": "transport",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Port_Morris%2C_New_Jersey"
     },
     {
       "id": 5,
-      "text": "Port Morris, once a subdivision of Landing, grew rapidly after the canal and iron industry boosted the local economy.",
+      "text": "Lake Musconetcong and the Musconetcong River form the northern edge of the Port Morris community.",
       "sourceSentenceIds": [
-        22
+        2
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://roxburyreview.com/3247/uncategorized/a-local-history-of-landing-port-morris/",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Port_Morris%2C_New_Jersey"
+    },
+    {
+      "id": 6,
+      "text": "Port Morris is an unincorporated community and census-designated place located in the northwestern edge of Roxbury Township.",
+      "sourceSentenceIds": [
+        10,
+        13
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Port_Morris%2C_New_Jersey"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/port-morris-new-jersey.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.232,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Famartin",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-07-28_17_03_46_View_west_along_New_Jersey_State_Route_24_between_Exit_7_and_Exit_2_in_Chatham,_Morris_County,_New_Jersey.jpg"
-  }
+  ]
 }

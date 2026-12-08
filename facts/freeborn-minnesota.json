@@ -8,95 +8,56 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Freeborn_County%2C_Minnesota"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://grokipedia.com/page/freeborn_minnesota"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.citydirectory.us/city-freeborn.html"
+      "url": "https://en.wikipedia.org/wiki/Freeborn%2C_Minnesota"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Freeborn takes its name from William Freeborn, an early pioneer, merchant, and territorial legislator who settled here in the mid‑1800s.",
-      "sourceSentenceIds": [
-        1,
-        7
-      ],
-      "sourceLabels": [
-        "Wikipedia",
-        "Web source 1"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Freeborn_County%2C_Minnesota",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The lake’s natural wet‑dry cycles, now managed via a modern water‑control structure installed in 2017, help maintain vegetation and water quality, indirectly influencing local moisture levels.",
-      "sourceSentenceIds": [
-        4
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://grokipedia.com/page/freeborn_minnesota",
-      "category": "nature",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "In 1907, the arrival of the railroad connected Freeborn to broader markets.",
-      "sourceSentenceIds": [
-        8
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://grokipedia.com/page/freeborn_minnesota",
-      "category": "transport",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "The Freeborn Area Heritage Society runs a museum that houses a 1858 one‑room schoolhouse and artifacts from the former high school.",
+      "text": "Freeborn derives its name from William Freeborn, a member of Minnesota's Territorial Legislature.",
       "sourceSentenceIds": [
         6
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/freeborn_minnesota",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Freeborn%2C_Minnesota"
     },
     {
-      "id": 5,
-      "text": "Freeborn sits next to Freeborn Lake, a 2,222‑acre body of water whose shallow basin shapes the town’s compact layout.",
+      "id": 2,
+      "text": "Freeborn was platted in 1857 and has maintained a post office in continuous operation since that same year.",
       "sourceSentenceIds": [
-        13
+        5,
+        7
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/freeborn_minnesota",
-      "category": "nature",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Freeborn%2C_Minnesota"
+    },
+    {
+      "id": 3,
+      "text": "The Freeborn Area Heritage Society maintains the picturesque District 15 School, a one-room schoolhouse originally constructed in 1858.",
+      "sourceSentenceIds": [
+        3,
+        24
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Freeborn%2C_Minnesota"
+    },
+    {
+      "id": 4,
+      "text": "Freeborn publishes a small quarterly newsletter known as The Freeborn Frisbee, which features stories of local interest.",
+      "sourceSentenceIds": [
+        1,
+        23
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Freeborn%2C_Minnesota"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/freeborn-minnesota.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.47,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Jonathunder",
-    "license": "GFDL 1.2",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FreebornCountyMNcourthouse.jpg"
-  }
+  ]
 }

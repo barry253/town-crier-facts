@@ -8,80 +8,53 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Rosebud_County%2C_Montana"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.mtmemory.org/nodes/view/128496"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://rosebudcountymt.gov/"
+      "url": "https://en.wikipedia.org/wiki/Rosebud%2C_Montana"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Rosebud’s name first appeared on a 1884 post office application when the railroad called the station Rosebud.",
+      "text": "Rosebud began in 1878 as a small post office known as Beeman on the Fort Keogh\u2013Bozeman Stage Line.",
+      "sourceSentenceIds": [
+        4
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Rosebud%2C_Montana"
+    },
+    {
+      "id": 2,
+      "text": "The Northern Pacific Railroad named the town Rosebud back in 1882.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.mtmemory.org/nodes/view/128496",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Rosebud%2C_Montana"
     },
     {
-      "id": 2,
-      "text": "Forsyth’s courthouse, the county seat, began construction in 1912 and still stands as a historic landmark.",
+      "id": 3,
+      "text": "Rosebud sits about one and a half miles east of where the Yellowstone River meets Rosebud Creek.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Rosebud%2C_Montana"
+    },
+    {
+      "id": 4,
+      "text": "The local high school in Rosebud calls its sports teams the Wranglers.",
       "sourceSentenceIds": [
         7
       ],
       "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://rosebudcountymt.gov/",
-      "category": "landmark",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "Part of the expansive Custer National Forest lies within Rosebud County’s borders.",
-      "sourceSentenceIds": [
-        13
-      ],
-      "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Rosebud_County%2C_Montana",
-      "category": "nature",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "The county was officially established on February 11, 1901, and its vehicle license plates carry the prefix 29.",
-      "sourceSentenceIds": [
-        10
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Rosebud_County%2C_Montana",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Rosebud%2C_Montana"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/rosebud-montana.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.412,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Larry D. Moore",
-    "license": "CC BY 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rosebud_county_courthouse.jpg"
-  }
+  ]
 }

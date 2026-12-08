@@ -8,107 +8,64 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Yolo_County%2C_California"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://visityolo.com/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://yolocountylibrary.org/locations/yca-ychc/"
+      "url": "https://en.wikipedia.org/wiki/Yolo%2C_California"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Yolo County’s name comes from a Patwin word meaning “a place abounding in rushes,” linking the area to its Native American roots.",
-      "sourceSentenceIds": [
-        17
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Yolo_County%2C_California",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "Woodland, the county seat, hosts the historic Yolo County Archives, where researchers can view digitized board minutes and old road records.",
-      "sourceSentenceIds": [
-        8
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://yolocountylibrary.org/locations/yca-ychc/",
-      "category": "landmark",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "The county’s landscape is dotted with organic farms that bloom with almonds in spring and sunflowers in summer, a sight for drivers.",
-      "sourceSentenceIds": [
-        6
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://visityolo.com/",
-      "category": "nature",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Davis, a city in Yolo, is served by Amtrak, making it a rail stop on the national network.",
-      "sourceSentenceIds": [
-        9
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Yolo_County%2C_California",
-      "category": "transport",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "The Yolo County Library offers a “Historical Collection” that includes digitized maps, newspapers, and educational kits about local history.",
+      "text": "Yolo was formerly known by several names, including Cacheville, Cochran's Crossing, Hutton's Ranch, and Travelers Home.",
       "sourceSentenceIds": [
         4
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://yolocountylibrary.org/locations/yca-ychc/",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Yolo%2C_California"
     },
     {
-      "id": 6,
-      "text": "Yolo’s county roads follow a numbered system where north‑south roads increase from west to east, a quirky map feature for navigation.",
+      "id": 2,
+      "text": "Yolo sits at an elevation of eighty-two feet above sea level.",
       "sourceSentenceIds": [
-        23
+        3
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Yolo_County%2C_California",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "editorial_filler"
+      "source": "https://en.wikipedia.org/wiki/Yolo%2C_California"
+    },
+    {
+      "id": 3,
+      "text": "The climate in Yolo is classified as a Mediterranean climate.",
+      "sourceSentenceIds": [
+        5
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Yolo%2C_California"
+    },
+    {
+      "id": 4,
+      "text": "Yolo first appeared as a census designated place in the year twenty-ten.",
+      "sourceSentenceIds": [
+        15
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Yolo%2C_California"
+    },
+    {
+      "id": 5,
+      "text": "The community of Yolo is located northwest of the county seat in Woodland and the state capital of Sacramento.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Yolo%2C_California"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/yolo-california.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.809,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Epolk",
-    "license": "CC0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hotel_Woodland.jpg"
-  }
+  ]
 }

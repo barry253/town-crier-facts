@@ -8,94 +8,61 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Hancock_County%2C_Iowa"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.allplaces.us/z/51536"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.usacitiesonline.com/iacountyhancock.htm"
+      "url": "https://en.wikipedia.org/wiki/Hancock%2C_Iowa"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Hancock, Iowa sits in Hancock County, which was founded on January 15, 1851, and named after Revolutionary War figure John Hancock.",
+      "text": "Hancock is a city in Pottawattamie County, Iowa, situated along the West Nishnabotna River.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Hancock%2C_Iowa"
+    },
+    {
+      "id": 2,
+      "text": "Hancock was named for its founder, F. H. Hancock.",
       "sourceSentenceIds": [
         1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Hancock_County%2C_Iowa",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The county seat, Garner, is home to a courthouse that earned a spot on the National Register of Historic Places.",
-      "sourceSentenceIds": [
-        2,
-        5
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Hancock_County%2C_Iowa",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Hancock%2C_Iowa"
     },
     {
       "id": 3,
-      "text": "Hancock County was officially created on June 28, 1858, after a county-wide election.",
+      "text": "Hancock got its start in 1880 after the Rock Island Railroad was constructed through the territory.",
       "sourceSentenceIds": [
-        7
+        2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Hancock_County%2C_Iowa",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Hancock%2C_Iowa"
     },
     {
       "id": 4,
-      "text": "When the county was formed, the townships of Avery and Madison were also established.",
+      "text": "Rebecca Ann King, who was crowned Miss America in 1974, is from Hancock.",
       "sourceSentenceIds": [
-        8
+        24
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Hancock_County%2C_Iowa",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "The courthouse in Garner was built soon after the county’s founding and still serves as the center of county government.",
-      "sourceSentenceIds": [
-        9
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Hancock_County%2C_Iowa",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Hancock%2C_Iowa"
     }
   ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/hancock-iowa.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.68,
-    "y": 0.5
-  },
+  "imageUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Hancock%2C_Iowa_Post_Office.jpg&width=1920",
   "imageAttribution": {
-    "author": "Tim Fuller",
-    "license": "CC BY 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hancock_County_Wind_Energy_Center_visitor_kiosk_3059998289_e60b6b5a09_o.jpg"
+    "author": "Jared Winkler",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Paltron",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hancock,_Iowa_Post_Office.jpg"
   }
 }

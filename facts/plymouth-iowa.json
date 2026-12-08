@@ -8,107 +8,31 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Plymouth_County%2C_Iowa"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://plymouthcountyiowa.gov/about/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://grokipedia.com/page/plymouth_iowa"
+      "url": "https://en.wikipedia.org/wiki/Plymouth%2C_Iowa"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Plymouth, Iowa, was first settled in the mid‑1850s along the Shell Rock River as part of the post‑Black Hawk Purchase pioneer wave.",
+      "text": "Plymouth is a city in Cerro Gordo County, Iowa, situated along the banks of the Shell Rock River.",
       "sourceSentenceIds": [
-        8
+        1
       ],
       "sourceLabels": [
-        "Web source 2"
+        "Wikipedia"
       ],
-      "source": "https://grokipedia.com/page/plymouth_iowa",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Plymouth%2C_Iowa"
     },
     {
       "id": 2,
-      "text": "The town grew during the post‑Civil War expansion into northern Iowa’s fertile lands, tying its early history to Cerro Gordo County.",
+      "text": "Plymouth is part of the Mason City Micropolitan Statistical Area.",
       "sourceSentenceIds": [
-        7
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://grokipedia.com/page/plymouth_iowa",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "During the Great Depression, Plymouth’s farmers faced plummeting prices and drought, prompting many to abandon operations or seek relief programs.",
-      "sourceSentenceIds": [
-        9
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://grokipedia.com/page/plymouth_iowa",
-      "category": "economy",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Preservation efforts in Plymouth focus on maintaining historic structures and promoting community events to strengthen this small rural enclave.",
-      "sourceSentenceIds": [
-        10
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://grokipedia.com/page/plymouth_iowa",
-      "category": "culture",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "Plymouth County, where the city sits, was named after Plymouth, Massachusetts, reflecting early settlers’ heritage.",
-      "sourceSentenceIds": [
-        3
+        2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Plymouth_County%2C_Iowa",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "Plymouth County, encompassing the city, holds the distinction of being the westernmost county in the United States.",
-      "sourceSentenceIds": [
-        11
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Plymouth_County%2C_Iowa",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
+      "source": "https://en.wikipedia.org/wiki/Plymouth%2C_Iowa"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/plymouth-iowa.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.55,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Scott Romine",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plymouth_County_IA_Courthouse.jpg"
-  }
+  ]
 }

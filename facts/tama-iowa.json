@@ -8,107 +8,75 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Tama_County%2C_Iowa"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.tamatoledochamber.com/city-of-tama"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://iagenweb.org/tama/history/toc2.html"
+      "url": "https://en.wikipedia.org/wiki/Tama%2C_Iowa"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Tama County was created on February 17, 1843, and named after Meskwaki leader Taimah.",
+      "text": "Tama is named for Taimah, a Meskwaki leader from the nineteenth century.",
       "sourceSentenceIds": [
-        1,
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tama%2C_Iowa"
+    },
+    {
+      "id": 2,
+      "text": "Tama began in 1862 after the Cedar Rapids and Missouri River Railroad was constructed through the territory.",
+      "sourceSentenceIds": [
         3
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Tama_County%2C_Iowa",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "Tama is Iowa’s oldest railroad town, once a bustling hub for several major rail lines.",
-      "sourceSentenceIds": [
-        6
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.tamatoledochamber.com/city-of-tama",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Tama%2C_Iowa"
     },
     {
       "id": 3,
-      "text": "The historic Tama City Brewery, founded in the early 1900s, still operates and is a local landmark.",
+      "text": "Tama is located just a few miles from the Meskwaki Settlement, the only significant Native American community in Iowa.",
       "sourceSentenceIds": [
-        6
+        7
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.tamatoledochamber.com/city-of-tama",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Tama%2C_Iowa"
     },
     {
       "id": 4,
-      "text": "The Tama Creamery Paper Mill, established in 1905, produced paper for the national market and remains a key industrial heritage site.",
-      "sourceSentenceIds": [
-        6
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.tamatoledochamber.com/city-of-tama",
-      "category": "economy",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "The Tama Hydraulic Power Company, built in 1910, supplied electricity to the town before the regional grid arrived.",
-      "sourceSentenceIds": [
-        6
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.tamatoledochamber.com/city-of-tama",
-      "category": "landmark",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "Both the Tama Creamery Paper Mill and Tama Hydraulic Power are listed on the National Register of Historic Places.",
+      "text": "Tama is a city located within Tama County in the state of Iowa.",
       "sourceSentenceIds": [
         4
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Tama_County%2C_Iowa",
-      "category": "landmark",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Tama%2C_Iowa"
+    },
+    {
+      "id": 5,
+      "text": "Tama is situated two miles south of Toledo, which serves as the county seat.",
+      "sourceSentenceIds": [
+        5
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tama%2C_Iowa"
+    },
+    {
+      "id": 6,
+      "text": "Tama and the nearby town of Toledo are close enough that they have nearly grown together over the years.",
+      "sourceSentenceIds": [
+        6
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tama%2C_Iowa"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/tama-iowa.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.445,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Bill Whittaker (talk)",
-    "license": "CC BY-SA 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tama_county_courthouse.jpg"
-  }
+  ]
 }

@@ -8,81 +8,72 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Wright_County%2C_Minnesota"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.cityofwrightmn.gov/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://lakesnwoods.com/Wright.htm"
+      "url": "https://en.wikipedia.org/wiki/Wright%2C_Minnesota"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Wright is a small city that still plays a meaningful role in Minnesota’s history and rural landscape.",
+      "text": "The city of Wright was named for George Burdick Wright, who served as a land agent.",
       "sourceSentenceIds": [
-        3
+        1
       ],
       "sourceLabels": [
-        "Web source 1"
+        "Wikipedia"
       ],
-      "source": "https://www.cityofwrightmn.gov/",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "editorial_filler"
+      "source": "https://en.wikipedia.org/wiki/Wright%2C_Minnesota"
     },
     {
       "id": 2,
-      "text": "George Burdick Wright, a land examiner who helped settle northern and western Minnesota, is celebrated in the city’s history.",
+      "text": "A post office in Wright has been in operation since 1892.",
+      "sourceSentenceIds": [
+        5
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Wright%2C_Minnesota"
+    },
+    {
+      "id": 3,
+      "text": "Wright hosts an annual festival called Wrong Days in Wright on the third weekend in July.",
+      "sourceSentenceIds": [
+        7
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Wright%2C_Minnesota"
+    },
+    {
+      "id": 4,
+      "text": "The Wrong Days in Wright festival features a steak fry, fireworks, and a teen dance on Friday.",
       "sourceSentenceIds": [
         8
       ],
       "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://lakesnwoods.com/Wright.htm",
-      "category": "people",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Wright County, where the city is located, was established in 1855 and named after New York politician Silas Wright.",
-      "sourceSentenceIds": [
-        11
-      ],
-      "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Wright_County%2C_Minnesota",
-      "category": "history",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Wright%2C_Minnesota"
     },
     {
       "id": 5,
-      "text": "The terrain around Wright is undulating and dotted with small lakes, a hallmark of the county’s landscape.",
+      "text": "The Wrong Days in Wright festival concludes with a pancake breakfast on Sunday morning.",
       "sourceSentenceIds": [
-        19
+        10
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Wright_County%2C_Minnesota",
-      "category": "nature",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Wright%2C_Minnesota"
     }
   ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/wright-minnesota.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.21,
-    "y": 0.5
-  },
+  "imageUrl": "https://commons.wikimedia.org/w/index.php?title=Special:Redirect/file/Welcome_to_Wright_sign_in_Carlton_County%2C_Minnesota.jpg&width=1920",
   "imageAttribution": {
-    "author": "Myotus",
-    "license": "CC BY 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vacant_Wright_County_Government_Center,_Buffalo,_MN-01.jpg"
+    "author": "Lorie Shaull",
+    "authorUrl": "https://commons.wikimedia.org/wiki/User:Lashaull",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Welcome_to_Wright_sign_in_Carlton_County,_Minnesota.jpg"
   }
 }

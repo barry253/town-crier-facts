@@ -8,55 +8,75 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Tippecanoe_County%2C_Indiana"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.in.gov/ibc/2394.htm"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.thislocallife.com/tippecanoe"
+      "url": "https://en.wikipedia.org/wiki/Tippecanoe%2C_Indiana"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Tippecanoe County, formed in 1826, takes its name from a Miami word meaning 'place of the buffalo fish people.'.",
+      "text": "Tippecanoe was settled beginning in 1882 and is named for the river that runs on the north side of town.",
       "sourceSentenceIds": [
+        3,
+        5
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tippecanoe%2C_Indiana"
+    },
+    {
+      "id": 2,
+      "text": "Tippecanoe was originally platted as Tippecanoe Town in 1850, located one mile north of the current town site.",
+      "sourceSentenceIds": [
+        1
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tippecanoe%2C_Indiana"
+    },
+    {
+      "id": 3,
+      "text": "The original town site was renamed Old Tip Town after the community relocated one mile south to be near the railroad.",
+      "sourceSentenceIds": [
+        2,
         4
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Tippecanoe_County%2C_Indiana",
-      "category": "etymology",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Tippecanoe%2C_Indiana"
     },
     {
-      "id": 2,
-      "text": "Three major railroad lines—CSX, Norfolk Southern, and the Kankakee, Beaverville and Southern—converge in Tippecanoe County's Lafayette area.",
+      "id": 4,
+      "text": "Tippecanoe is located in southeastern Marshall County, where the Tippecanoe River flows southwest toward the Wabash River.",
       "sourceSentenceIds": [
-        17
+        8,
+        10
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Tippecanoe_County%2C_Indiana",
-      "category": "transport",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Tippecanoe%2C_Indiana"
+    },
+    {
+      "id": 5,
+      "text": "Benack's Village once stood east-northeast of Tippecanoe, across the river in what is now Potawatomi Wildlife Park.",
+      "sourceSentenceIds": [
+        7
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Tippecanoe%2C_Indiana"
     }
   ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/tippecanoe-indiana.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.642,
-    "y": 0.5
-  },
+  "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Tippecanoe%2C_Indiana_Cemetery.jpg/1920px-Tippecanoe%2C_Indiana_Cemetery.jpg",
   "imageAttribution": {
-    "author": "Blross",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tippecanoe_courthouse_7-2004.jpg"
+    "author": "Tjhensley",
+    "authorUrl": "https://commons.wikimedia.org/w/index.php?title=User:Tjhensley&amp;action=edit&amp;redlink=1",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tippecanoe,_Indiana_Cemetery.jpg"
   }
 }

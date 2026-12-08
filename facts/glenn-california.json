@@ -8,85 +8,78 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Glenn_County%2C_California"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://kids.kiddle.co/Glenn,_California"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://alchetron.com/Glenn%2C-California"
+      "url": "https://en.wikipedia.org/wiki/Glenn%2C_California"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Glenn’s first post office opened in 1903, marking the town’s early role as a regional hub.",
+      "text": "Glenn is an unincorporated community located along the banks of the Sacramento River in Glenn County.",
       "sourceSentenceIds": [
-        1,
-        2
-      ],
-      "sourceLabels": [
-        "Web source 1",
-        "Web source 2"
-      ],
-      "source": "https://kids.kiddle.co/Glenn,_California",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The town sits on flat land right along the banks of the Sacramento River, a feature that shaped its early agriculture.",
-      "sourceSentenceIds": [
-        7,
-        8
-      ],
-      "sourceLabels": [
-        "Web source 1",
-        "Web source 2"
-      ],
-      "source": "https://kids.kiddle.co/Glenn,_California",
-      "category": "nature",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "A railroad main line runs north to Tehama and south to Davis, where it connects with the Union Pacific Railroad.",
-      "sourceSentenceIds": [
-        3
+        2,
+        4
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Glenn_County%2C_California",
-      "category": "transport",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Glenn%2C_California"
+    },
+    {
+      "id": 2,
+      "text": "The first post office in Glenn opened in 1903 and was originally located inside a local store.",
+      "sourceSentenceIds": [
+        9,
+        10
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Glenn%2C_California"
+    },
+    {
+      "id": 3,
+      "text": "Glenn features a local landmark post office situated on State Route 45 just north of State Route 162.",
+      "sourceSentenceIds": [
+        1
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Glenn%2C_California"
     },
     {
       "id": 4,
-      "text": "The nearest Amtrak station for Glenn residents is in Chico, about a half‑hour drive north.",
+      "text": "Much of the land surrounding Glenn consists of flat agricultural fields under cultivation.",
+      "sourceSentenceIds": [
+        13,
+        14
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Glenn%2C_California"
+    },
+    {
+      "id": 5,
+      "text": "Early versions of the town included a church, a school, several homes, and a saloon.",
       "sourceSentenceIds": [
         11
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Glenn_County%2C_California",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Glenn%2C_California"
+    },
+    {
+      "id": 6,
+      "text": "A natural gas well field sits west of Glenn along State Route 162.",
+      "sourceSentenceIds": [
+        15
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Glenn%2C_California"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/glenn-california.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.327,
-    "y": 0.498
-  },
-  "imageAttribution": {
-    "author": "Michael Nevins, U.S. Army Corps of Engineers",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:USACE_Black_Butte_Dam_and_Lake.jpg"
-  }
+  ]
 }
