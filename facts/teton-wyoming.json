@@ -1,28 +1,23 @@
 {
-  "place": "Teton, Wyoming",
-  "town": "Teton",
-  "state": "Wyoming",
-  "region": "Wyoming",
-  "country": "United States",
   "slug": "teton-wyoming",
-  "sources": [
-    {
-      "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Teton_County%2C_Wyoming"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.wyohistory.org/encyclopedia/teton-county-wyoming"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.nps.gov/grte/learn/historyculture/index.htm"
-    }
-  ],
+  "town": "Teton",
+  "place": "Teton, Wyoming",
+  "state": "Wyoming",
   "facts": [
     {
       "id": 1,
       "text": "Teton County was named for the Teton Range.",
+      "sourceSentenceIds": [
+        9
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Teton_County%2C_Wyoming"
+    },
+    {
+      "id": 2,
+      "text": "Jackson serves as the county seat for Teton County.",
       "sourceSentenceIds": [
         3
       ],
@@ -32,23 +27,10 @@
       "source": "https://en.wikipedia.org/wiki/Teton_County%2C_Wyoming"
     },
     {
-      "id": 2,
-      "text": "Archeological evidence shows that human history in Teton County dates back as far as 11,000 years ago.",
-      "sourceSentenceIds": [
-        9,
-        14
-      ],
-      "sourceLabels": [
-        "Web source 1",
-        "Web source 2"
-      ],
-      "source": "https://www.wyohistory.org/encyclopedia/teton-county-wyoming"
-    },
-    {
       "id": 3,
-      "text": "Teton County contains all of Grand Teton National Park and about 40 percent of Yellowstone National Park.",
+      "text": "Teton County was created on February 15, 1921, from a portion of Lincoln County.",
       "sourceSentenceIds": [
-        25
+        7
       ],
       "sourceLabels": [
         "Wikipedia"
@@ -57,10 +39,9 @@
     },
     {
       "id": 4,
-      "text": "Teton County was created in 1921 because residents lived too far away from the previous county seat in Kemmerer.",
+      "text": "Teton County contains all of Grand Teton National Park and over forty percent of Yellowstone National Park.",
       "sourceSentenceIds": [
-        26,
-        28
+        6
       ],
       "sourceLabels": [
         "Wikipedia"
@@ -69,14 +50,20 @@
     },
     {
       "id": 5,
-      "text": "The Wyoming Legislature passed a special act to create Teton County because the area was too poor to qualify normally.",
+      "text": "The creation of Teton County required a special act of the Wyoming Legislature because the area was too poor to qualify normally.",
       "sourceSentenceIds": [
-        29
+        11
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
       "source": "https://en.wikipedia.org/wiki/Teton_County%2C_Wyoming"
+    }
+  ],
+  "sources": [
+    {
+      "label": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Teton_County%2C_Wyoming"
     }
   ]
 }

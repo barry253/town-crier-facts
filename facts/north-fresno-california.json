@@ -1,116 +1,69 @@
 {
-  "place": "North Fresno, California",
-  "town": "North Fresno",
-  "state": "California",
-  "region": "California",
-  "country": "United States",
   "slug": "north-fresno-california",
+  "town": "North Fresno",
+  "place": "North Fresno, California",
+  "state": "California",
+  "facts": [
+    {
+      "id": 1,
+      "text": "Fresno County was formed in 1856 from parts of Mariposa, Merced, and Tulare counties.",
+      "sourceSentenceIds": [
+        9
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California"
+    },
+    {
+      "id": 2,
+      "text": "The county seat is Fresno, which is the fifth-most populous city in California.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California"
+    },
+    {
+      "id": 3,
+      "text": "Fresno is the Spanish word for ash tree, named for the shrubby local ash growing along the San Joaquin River.",
+      "sourceSentenceIds": [
+        10
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California"
+    },
+    {
+      "id": 4,
+      "text": "Fresno County is located in the Central Valley, south of Stockton and north of Bakersfield.",
+      "sourceSentenceIds": [
+        5
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California"
+    },
+    {
+      "id": 5,
+      "text": "The raisin industry in Fresno County began in 1875 when Francis Eisen accidentally let some grapes dry on the vine.",
+      "sourceSentenceIds": [
+        23
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California"
+    }
+  ],
   "sources": [
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Fresno_County%2C_California"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://visit-fresnocounty.com/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.visitfresnocounty.org/plan/visitors-guide/"
     }
-  ],
-  "facts": [
-    {
-      "id": 1,
-      "text": "North Fresno’s name comes from the ash trees that once lined the Kings River, a nod to the local Fraxinus dipetala.",
-      "sourceSentenceIds": [
-        2,
-        20
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "When the Southern Pacific Railroad arrived, Fresno eclipsed Millerton and became the county seat.",
-      "sourceSentenceIds": [
-        6
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "North Fresno boasts over thirty historic sites, such as the iconic Fresno Water Tower that once stored 250,000 gallons.",
-      "sourceSentenceIds": [
-        7
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California",
-      "category": "landmark",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Early settlers faced relentless floods and devastating fires, with blazes in 1882 and 1883 wiping out entire city blocks.",
-      "sourceSentenceIds": [
-        24,
-        25
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "Moses Church pioneered irrigation by digging “Church Ditches,” turning the valley into a wheat‑producing powerhouse.",
-      "sourceSentenceIds": [
-        29,
-        30
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California",
-      "category": "economy",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "Fresno County emerged in 1856, carved from Mariposa, Merced, and Tulare counties.",
-      "sourceSentenceIds": [
-        19
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Fresno_County%2C_California",
-      "category": "history",
-      "quality": "good"
-    }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/north-fresno-california.jpg",
-  "imageSource": "wikipedia_county",
-  "imageFocus": {
-    "x": 0.211,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Crd637",
-    "license": "CC BY-SA 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KingsCanyonNP.JPG"
-  }
+  ]
 }

@@ -1,113 +1,72 @@
 {
-  "place": "Orange, Florida",
-  "town": "Orange",
-  "state": "Florida",
-  "region": "Florida",
-  "country": "United States",
   "slug": "orange-florida",
+  "town": "Orange",
+  "place": "Orange, Florida",
+  "state": "Florida",
+  "facts": [
+    {
+      "id": 1,
+      "text": "Orange County is the fifth-most populous county in Florida and its county seat is Orlando.",
+      "sourceSentenceIds": [
+        2,
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Orange_County%2C_Florida"
+    },
+    {
+      "id": 2,
+      "text": "Orange County was renamed from Mosquito County in 1845 when Florida became a state.",
+      "sourceSentenceIds": [
+        17,
+        23
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Orange_County%2C_Florida"
+    },
+    {
+      "id": 3,
+      "text": "Orange County is home to the University of Central Florida, one of the largest public university student bodies in the United States.",
+      "sourceSentenceIds": [
+        8
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Orange_County%2C_Florida"
+    },
+    {
+      "id": 4,
+      "text": "Notable geography in Orange County includes Lake Apopka and the seven thousand acre Wekiwa Springs state park.",
+      "sourceSentenceIds": [
+        11,
+        12
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Orange_County%2C_Florida"
+    },
+    {
+      "id": 5,
+      "text": "Fossils found in Orange County include the giant sloth, mammoth, camel, and dire wolf dating back 1.1 million years.",
+      "sourceSentenceIds": [
+        14
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Orange_County%2C_Florida"
+    }
+  ],
   "sources": [
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Orange_County%2C_Florida"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.florida-backroads-travel.com/orange-city-florida.html"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.floridavisiting.com/list/orange-city/"
     }
-  ],
-  "facts": [
-    {
-      "id": 1,
-      "text": "Orange City was incorporated in 1882 and was named for the hundreds of orange groves that once surrounded it.",
-      "sourceSentenceIds": [
-        2
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.florida-backroads-travel.com/orange-city-florida.html",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The Great Freeze of 1894‑1895 wiped out those groves, forcing many farmers to leave the area.",
-      "sourceSentenceIds": [
-        2
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.florida-backroads-travel.com/orange-city-florida.html",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "Several historic buildings in the town—such as the Dickinson Memorial Library, the Town Hall, and the 1876 Heritage Inn—are listed on the National Register of Historic Places.",
-      "sourceSentenceIds": [
-        12
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.florida-backroads-travel.com/orange-city-florida.html",
-      "category": "landmark",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "Orange City earned Tree City USA status, highlighting its commitment to green spaces and environmental stewardship.",
-      "sourceSentenceIds": [
-        25
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://www.floridavisiting.com/list/orange-city/",
-      "category": "culture",
-      "quality": "good"
-    },
-    {
-      "id": 5,
-      "text": "The Thursby House, built in 1872, sits within Blue Spring State Park and remains one of the area’s most recognizable historic landmarks.",
-      "sourceSentenceIds": [
-        26
-      ],
-      "sourceLabels": [
-        "Web source 2"
-      ],
-      "source": "https://www.floridavisiting.com/list/orange-city/",
-      "category": "landmark",
-      "quality": "good"
-    },
-    {
-      "id": 6,
-      "text": "The 1876 Heritage Inn, a distinctive landmark, anchors the Orange City Historic District and showcases the town’s Victorian‑era charm.",
-      "sourceSentenceIds": [
-        21
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://www.florida-backroads-travel.com/orange-city-florida.html",
-      "category": "landmark",
-      "quality": "good"
-    }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/orange-florida.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.281,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Idroveazamboni",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lake_Eola_Park_April_2022.jpg"
-  }
+  ]
 }

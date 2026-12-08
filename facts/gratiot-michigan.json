@@ -1,91 +1,70 @@
 {
-  "place": "Gratiot, Michigan",
-  "town": "Gratiot",
-  "state": "Michigan",
-  "region": "Michigan",
-  "country": "United States",
   "slug": "gratiot-michigan",
+  "town": "Gratiot",
+  "place": "Gratiot, Michigan",
+  "state": "Michigan",
+  "facts": [
+    {
+      "id": 1,
+      "text": "Gratiot County is named for Captain Charles Gratiot, who supervised the building of Fort Gratiot in Port Huron.",
+      "sourceSentenceIds": [
+        8
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan"
+    },
+    {
+      "id": 2,
+      "text": "The county seat of Gratiot County is Ithaca, although its most populous city is Alma.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan"
+    },
+    {
+      "id": 3,
+      "text": "The Michigan State Legislature authorized the organization of Gratiot County in 1855, the death year of its namesake.",
+      "sourceSentenceIds": [
+        10
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan"
+    },
+    {
+      "id": 4,
+      "text": "Gratiot County was originally settled by New England farmers who arrived after the completion of the Erie Canal.",
+      "sourceSentenceIds": [
+        11,
+        14
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan"
+    },
+    {
+      "id": 5,
+      "text": "The Gratiot County Wind Project opened in 2012 as the largest wind power installation in the state of Michigan.",
+      "sourceSentenceIds": [
+        7
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan"
+    }
+  ],
   "sources": [
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://privatelandswildlife.com/gratiot-county-michigan/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.michigan.gov/libraryofmichigan/public/michigan/county-guides/guides/gratiot"
     }
-  ],
-  "facts": [
-    {
-      "id": 1,
-      "text": "Gratiot County, Michigan, is named for U.S. Army Captain Charles Gratiot, who supervised Fort Gratiot’s construction in Port Huron.",
-      "sourceSentenceIds": [
-        1,
-        5,
-        25
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 2,
-      "text": "The county sits at Michigan’s geographic center, the “Middle of the Mitten,” where ancient trails and waterways once converged.",
-      "sourceSentenceIds": [
-        9,
-        11
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://privatelandswildlife.com/gratiot-county-michigan/",
-      "category": "nature",
-      "quality": "good"
-    },
-    {
-      "id": 3,
-      "text": "Gratiot County was officially organized in 1855, the same year Captain Gratiot died, marking the county’s formal birth.",
-      "sourceSentenceIds": [
-        25
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Gratiot_County%2C_Michigan",
-      "category": "history",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "The Pine River runs through the town of Louis, where Billy Gruett’s mail route helped build the area’s early frontier community.",
-      "sourceSentenceIds": [
-        12
-      ],
-      "sourceLabels": [
-        "Web source 1"
-      ],
-      "source": "https://privatelandswildlife.com/gratiot-county-michigan/",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "other"
-    }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/gratiot-michigan.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.5,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Whaldude",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gratiot_MI_Density.png"
-  }
+  ]
 }
