@@ -9,79 +9,41 @@
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Saddle_Butte%2C_Montana"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.mtmemory.org/nodes/view/102247"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://mhs.mt.gov/Shpo/AfricanAmericans/Places/PropertyRecords/Butte"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Saddle Butte takes its name from a 3,143‑foot peak that rises in the eastern part of the community.",
+      "text": "Saddle Butte is named for a three thousand one hundred forty three foot peak located in the eastern part of the community.",
+      "sourceSentenceIds": [
+        1
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saddle_Butte%2C_Montana"
+    },
+    {
+      "id": 2,
+      "text": "Saddle Butte is located in eastern Hill County along the southeast border of Havre.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Saddle_Butte%2C_Montana"
+    },
+    {
+      "id": 3,
+      "text": "The center of the Saddle Butte community is about three and a half miles southeast of the center of Havre.",
       "sourceSentenceIds": [
         3
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Saddle_Butte%2C_Montana",
-      "category": "etymology",
-      "quality": "good"
-    },
-    {
-      "id": 4,
-      "text": "The community contains 43 housing units, reflecting its modest residential footprint today.",
-      "sourceSentenceIds": [
-        21
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Saddle_Butte%2C_Montana",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
-    },
-    {
-      "id": 5,
-      "text": "Average household size in Saddle Butte is 3.21 people, slightly above the national average.",
-      "sourceSentenceIds": [
-        23
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Saddle_Butte%2C_Montana",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
-    },
-    {
-      "id": 6,
-      "text": "The median age of residents is 38 years, indicating a relatively young community.",
-      "sourceSentenceIds": [
-        24
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
       "source": "https://en.wikipedia.org/wiki/Saddle_Butte%2C_Montana"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/saddle-butte-montana.jpg",
-  "imageSource": "wikipedia_geo_link",
-  "imageFocus": {
-    "x": 0.73,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "CIA World Factbook",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_American_Time_Zones_2026.png"
-  }
+  ]
 }

@@ -9,82 +9,42 @@
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.newarkar.com/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.newarkar.com/page/about-us/"
     }
   ],
   "facts": [
     {
-      "id": 3,
-      "text": "The local high school has claimed three state basketball titles, two quiz bowl championships, and a softball title.",
+      "id": 1,
+      "text": "Newark is located in east central Independence County, about three miles north of the White River and near the Black River mouth.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas"
+    },
+    {
+      "id": 2,
+      "text": "The local high school in Newark has won three basketball state championships, two quiz bowl titles, and one softball state championship.",
       "sourceSentenceIds": [
         16
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas",
-      "category": "culture",
-      "quality": "good"
+      "source": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas"
     },
     {
-      "id": 4,
-      "text": "Newark has 553 housing units, with 11.8% vacant, reflecting its modest residential capacity.",
+      "id": 3,
+      "text": "NBA player Austin Reaves grew up here and holds the single game scoring record with seventy-three points in a triple-overtime win.",
       "sourceSentenceIds": [
-        7
+        17,
+        18
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
-    },
-    {
-      "id": 5,
-      "text": "Homeowner vacancy stands at 2.4%, while rental vacancy reaches 14.1%, indicating varied housing demand.",
-      "sourceSentenceIds": [
-        8
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
-    },
-    {
-      "id": 6,
-      "text": "The city contains 562 housing units, averaging 321.3 per square mile, a typical rural density.",
-      "sourceSentenceIds": [
-        9
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
+      "source": "https://en.wikipedia.org/wiki/Newark%2C_Arkansas"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/newark-arkansas.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.81,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Valis55",
-    "license": "CC BY-SA 3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dearing_House.jpg"
-  }
+  ]
 }

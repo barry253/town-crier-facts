@@ -9,20 +9,12 @@
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Oak_Valley%2C_New_Jersey"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://newjersey.hometownlocator.com/nj/gloucester/oak-valley.cfm"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://kids.kiddle.co/Oak_Valley,_New_Jersey"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Oak Valley was built between the mid‑1950s and 1963 on farmland and the grounds of Forest View Country Club, a golf course that closed during the Great Depression.",
+      "text": "Oak Valley was built between the mid-1950s and 1963 on former farmland and fruit orchards.",
       "sourceSentenceIds": [
         2
       ],
@@ -33,7 +25,18 @@
     },
     {
       "id": 2,
-      "text": "Oak Valley sits roughly ten miles south of Philadelphia, placing it within easy reach of the city’s northern suburbs.",
+      "text": "The grounds of Oak Valley once featured the Forest View Country Club, a golf course that closed during the Great Depression.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Oak_Valley%2C_New_Jersey"
+    },
+    {
+      "id": 3,
+      "text": "Oak Valley is located approximately ten miles south of Philadelphia.",
       "sourceSentenceIds": [
         3
       ],
@@ -44,23 +47,20 @@
     },
     {
       "id": 4,
-      "text": "Oak Valley contains 1,323 housing units, with only 3.0% classified as vacant, reflecting a tight residential market.",
+      "text": "Oak Valley first appeared as a census designated place in 1990.",
       "sourceSentenceIds": [
-        8
+        23
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Oak_Valley%2C_New_Jersey",
-      "category": "people",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
+      "source": "https://en.wikipedia.org/wiki/Oak_Valley%2C_New_Jersey"
     },
     {
       "id": 5,
-      "text": "The neighborhood’s racial composition is predominantly White at 93.48%, with Black or African American residents making up 3.10%.",
+      "text": "Oak Valley is isolated from the rest of Deptford Township, requiring residents to drive through neighboring communities to reach other destinations.",
       "sourceSentenceIds": [
-        11
+        1
       ],
       "sourceLabels": [
         "Wikipedia"
@@ -69,25 +69,14 @@
     },
     {
       "id": 6,
-      "text": "The median age of Oak Valley residents is 40.4 years, indicating a mature community.",
+      "text": "Residents of Oak Valley and neighboring Pine Acres live east of Route 45.",
       "sourceSentenceIds": [
-        13
+        1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
       "source": "https://en.wikipedia.org/wiki/Oak_Valley%2C_New_Jersey"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/oak-valley-new-jersey.jpg",
-  "imageSource": "wikipedia_town",
-  "imageFocus": {
-    "x": 0.77,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Mike Sheridan",
-    "license": "CC BY 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GCC_AT_Dusk.jpg"
-  }
+  ]
 }

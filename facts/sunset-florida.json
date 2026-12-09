@@ -9,55 +9,75 @@
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Sunset%2C_Florida"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.city-data.com/city//Sunset-Florida.html"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://en-academic.com/dic.nsf/enwiki/68227"
     }
   ],
   "facts": [
     {
-      "id": 3,
-      "text": "Sunset’s streets are entirely urban—no rural areas exist within its limits.",
+      "id": 1,
+      "text": "Sunset is a community located in the Miami metropolitan area of South Florida.",
       "sourceSentenceIds": [
-        8
+        1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida"
+    },
+    {
+      "id": 2,
+      "text": "Sunset sits about eleven miles southwest of downtown Miami.",
+      "sourceSentenceIds": [
+        2
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida"
+    },
+    {
+      "id": 3,
+      "text": "Sunset is bordered by the communities of Kendale Lakes, Westwood Lakes, Olympia Heights, Glenvar Heights, and Kendall.",
+      "sourceSentenceIds": [
+        3
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida"
     },
     {
       "id": 4,
-      "text": "The neighborhood contains 5,608 housing units, averaging 1,576 units per square mile.",
+      "text": "Every single resident of Sunset lives in an urban area.",
       "sourceSentenceIds": [
-        11
+        7
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
+      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida"
+    },
+    {
+      "id": 5,
+      "text": "Miami-Dade County Public Schools operates the public schools within Sunset.",
+      "sourceSentenceIds": [
+        17
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida"
+    },
+    {
+      "id": 6,
+      "text": "Local educational options in Sunset include Snapper Creek Elementary, Blue Lakes Elementary, and True North Classical Academy.",
+      "sourceSentenceIds": [
+        18,
+        20
+      ],
+      "sourceLabels": [
+        "Wikipedia"
+      ],
+      "source": "https://en.wikipedia.org/wiki/Sunset%2C_Florida"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/sunset-florida.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.232,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Ven-Lib",
-    "license": "CC BY-SA 4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Swfacade.jpg"
-  }
+  ]
 }

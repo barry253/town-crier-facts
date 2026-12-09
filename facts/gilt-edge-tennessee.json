@@ -9,87 +9,41 @@
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.citydirectory.us/city-gilt-edge.html"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://roadsidethoughts.com/tn/gilt-edge-xx-tipton-profile.htm"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "Gilt Edge sits where State Route 59 meets State Route 178, about 10 miles southwest of Covington.",
+      "text": "Gilt Edge is a city located in Tipton County, Tennessee.",
       "sourceSentenceIds": [
-        12
+        1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "location_description"
+      "source": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee"
     },
     {
       "id": 2,
-      "text": "Every resident lives in a rural setting—0% of Gilt Edge’s population lives in an urban area.",
+      "text": "Gilt Edge sits approximately four miles east of the Mississippi River.",
       "sourceSentenceIds": [
-        16
+        3
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
+      "source": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee"
     },
     {
       "id": 3,
-      "text": "The community’s population is overwhelmingly White, with 98.77% identifying as such.",
+      "text": "Every single resident of Gilt Edge lives in a rural area.",
       "sourceSentenceIds": [
-        20
+        7
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
-    },
-    {
-      "id": 4,
-      "text": "Gilt Edge contains 198 housing units, averaging 67.9 homes per square mile.",
-      "sourceSentenceIds": [
-        19
-      ],
-      "sourceLabels": [
-        "Wikipedia"
-      ],
-      "source": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
+      "source": "https://en.wikipedia.org/wiki/Gilt_Edge%2C_Tennessee"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/gilt-edge-tennessee.jpg",
-  "imageSource": "wikipedia_geo_link",
-  "imageFocus": {
-    "x": 0.21,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Tony Webster from Portland, Oregon",
-    "license": "CC BY-SA 2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grant_River_Recreation_Area_along_the_Mississippi_River_-_Potosi,_Wisconsin_(24342209130).jpg"
-  },
-  "imageFallback": {
-    "strategy": "geo_link",
-    "source": "Mississippi River"
-  }
+  ]
 }

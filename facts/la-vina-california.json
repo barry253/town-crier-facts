@@ -9,69 +9,41 @@
     {
       "label": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/La_Vina%2C_California"
-    },
-    {
-      "label": "Web source 1",
-      "url": "https://www.sanbernardino.gov/"
-    },
-    {
-      "label": "Web source 2",
-      "url": "https://www.visitcalifornia.com/"
     }
   ],
   "facts": [
     {
       "id": 1,
-      "text": "A post office operated in La Vina from 1891 to 1895.",
+      "text": "La Vina sits at an elevation of two hundred and thirty feet above sea level.",
       "sourceSentenceIds": [
-        6
+        1
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/La_Vina%2C_California",
-      "category": "landmark",
-      "quality": "poor",
-      "qualityReason": "vague"
+      "source": "https://en.wikipedia.org/wiki/La_Vina%2C_California"
     },
     {
       "id": 2,
-      "text": "Hispanic or Latino residents make up 92.6% of La Vina’s population.",
+      "text": "A post office operated in La Vina for several years between eighteen ninety-one and eighteen ninety-five.",
       "sourceSentenceIds": [
-        8
+        2
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/La_Vina%2C_California",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
+      "source": "https://en.wikipedia.org/wiki/La_Vina%2C_California"
     },
     {
       "id": 3,
-      "text": "Households in La Vina average 4.16 people, larger than the national average.",
+      "text": "La Vina first appeared as a census designated place in the year twenty-ten.",
       "sourceSentenceIds": [
-        9
+        11
       ],
       "sourceLabels": [
         "Wikipedia"
       ],
-      "source": "https://en.wikipedia.org/wiki/La_Vina%2C_California",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "census_demographic"
+      "source": "https://en.wikipedia.org/wiki/La_Vina%2C_California"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/la-vina-california.jpg",
-  "imageSource": "wikipedia_geo_link",
-  "imageFocus": {
-    "x": 0.21,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "Guywelch2000",
-    "license": "CC0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bass_Lake_California_Duceys_on_the_Lake.jpg"
-  }
+  ]
 }
