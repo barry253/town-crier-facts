@@ -8,7 +8,7 @@
   "sources": [
     {
       "label": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Chevy_Chase%2C_Maryland"
+      "url": "https://en.wikipedia.org/wiki/Chase%2C_Maryland"
     },
     {
       "label": "Web source 1",
@@ -17,6 +17,10 @@
     {
       "label": "Web source 2",
       "url": "https://grokipedia.com/page/chase_maryland"
+    },
+    {
+      "label": "Maryland Historical Trust",
+      "url": "https://apps.mht.maryland.gov/Medusa/PDF/BaltimoreCounty/BA-3120.pdf"
     }
   ],
   "facts": [
@@ -37,30 +41,35 @@
     },
     {
       "id": 2,
-      "text": "The Chevy Chase Land Company, founded in 1890 by Newlands and partners, acquired 1,700 acres that now stretch along Connecticut Avenue.",
-      "sourceSentenceIds": [
-        5
-      ],
+      "text": "The community was known as Chase's Station until 1915, when the name was shortened to simply Chase.",
+      "sourceSentenceIds": [],
       "sourceLabels": [
-        "Wikipedia"
+        "Maryland Historical Trust"
       ],
-      "source": "https://en.wikipedia.org/wiki/Chevy_Chase%2C_Maryland",
-      "category": "other",
-      "quality": "poor",
-      "qualityReason": "editorial_filler"
+      "source": "https://apps.mht.maryland.gov/Medusa/PDF/BaltimoreCounty/BA-3120.pdf",
+      "category": "history",
+      "quality": "good",
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-26",
+        "reviewedBy": "Barry"
+      }
     },
     {
       "id": 3,
-      "text": "In 1894 the Land Company opened the Chevy Chase Spring Hotel, later renamed the Chevy Chase Inn, a social hub for early residents.",
-      "sourceSentenceIds": [
-        6
-      ],
+      "text": "Sharp Street United Methodist Church in Chase was founded in 1865 by formerly enslaved people, who worshipped in a log cabin until 1902.",
+      "sourceSentenceIds": [],
       "sourceLabels": [
-        "Wikipedia"
+        "Maryland Historical Trust"
       ],
-      "source": "https://en.wikipedia.org/wiki/Chevy_Chase%2C_Maryland",
+      "source": "https://apps.mht.maryland.gov/Medusa/PDF/BaltimoreCounty/BA-3120.pdf",
       "category": "history",
-      "quality": "good"
+      "quality": "good",
+      "review": {
+        "status": "approved",
+        "reviewedAt": "2026-12-26",
+        "reviewedBy": "Barry"
+      }
     },
     {
       "id": 4,
@@ -75,16 +84,5 @@
       "category": "nature",
       "quality": "good"
     }
-  ],
-  "imageUrl": "https://pub-1feff31ff8ec4ecfafa5cf1a7a5146c7.r2.dev/images/chase-maryland.jpg",
-  "imageSource": "wikipedia",
-  "imageFocus": {
-    "x": 0.306,
-    "y": 0.5
-  },
-  "imageAttribution": {
-    "author": "USDAgov",
-    "license": "Public domain",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:National_4-H_Youth_Conference_Center_where_Agriculture_Secretary_Tom_Vilsack_spoke_with_National_Youth_Leadership,_on_Monday,_April_8,_2013,_in_Chevy_Chase,_MD.jpg"
-  }
+  ]
 }
