@@ -23,7 +23,7 @@
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .row > * { flex: 1; }
     .row button { flex: 0 0 auto; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 8px; margin-bottom: 10px; }
     .state-group { margin: 8px 0; }
     .state-group-header { font-size: 11px; font-weight: bold; color: #888; text-transform: uppercase; letter-spacing: .06em; padding: 4px 0 2px; border-bottom: 1px solid #eee; margin-bottom: 4px; }
     .landmark-card { border: 1px solid #ddd; border-radius: 12px; padding: 14px; margin: 14px 0; background: #fff; }
@@ -158,6 +158,7 @@
   <aside>
     <h2>Local Facts Editor</h2>
     <div class="tabs">
+      <button id="tabDrafts">Drafts</button>
       <button id="tabProblems">Problem Queue</button>
       <button id="tabAll" class="active">All Towns</button>
       <button id="tabLandmarks">Landmarks</button>
@@ -240,6 +241,7 @@
       </div>
       <div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap">
         <button id="addFactBtn" style="display:none">Add Fact</button>
+        <button id="discardDraftBtn" class="danger" style="display:none">Discard draft</button>
         <button id="resyncKokoroBtn" style="display:none" title="Queue this town for a fresh Kokoro synthesis pass — does not synthesize immediately">Re-synthesize Kokoro</button>
         <a href="images.html" style="border:1px solid #ccc;border-radius:8px;padding:9px 11px;font-size:14px;text-decoration:none;color:#111;background:#fff;cursor:pointer;white-space:nowrap" onmouseover="this.style.background='#eee'" onmouseout="this.style.background='#fff'">🖼 Image Workbench</a>
         <button id="newTownBtn">+ New Town</button>
@@ -255,6 +257,10 @@
   <script>
     let towns = [];
     let problemFacts = [];
+    let drafts = [];
+    let townsLoaded = false;
+    let problemsLoaded = false;
+    let draftsLoaded = false;
     let mode = 'all';
     let currentFile = null;
     let currentTownPayload = null;
@@ -289,11 +295,40 @@
     function groupLabel(t){ return t.state || t.country || 'Other'; }
 
     async function loadAll(){
-      towns = await api('/api/index');
-      towns.sort((a,b)=>townLabel(a).localeCompare(townLabel(b)));
-      problemFacts = await api('/api/problem-facts');
-      buildStateFilter();
+      // Reload only what the open tab shows. The rest loads when its tab is opened.
+      townsLoaded = problemsLoaded = draftsLoaded = false;
+      await loadForMode();
+    }
+
+    async function loadForMode(){
+      const m = mode;
+      if (m === 'drafts' && !draftsLoaded) {
+        drafts = await api('/api/drafts');
+        draftsLoaded = true;
+      }
+      if ((m === 'all' || m === 'problems') && !townsLoaded) {
+        renderList();
+        const rows = await api('/api/index');
+        rows.sort((a,b)=>townLabel(a).localeCompare(townLabel(b)));
+        towns = rows;
+        townsLoaded = true;
+        buildStateFilter();
+      }
+      if (m === 'problems' && !problemsLoaded) {
+        renderList();
+        problemFacts = await api('/api/problem-facts');
+        problemsLoaded = true;
+      }
+      if (mode === m) renderList();
+    }
+
+    function openTab(m, tabId){
+      mode = m;
+      setActiveTab(tabId);
+      setFiltersForMode(m);
+      history.replaceState(null, '', m === 'drafts' ? '#drafts' : location.pathname);
       renderList();
+      loadForMode().catch(e => showStatus(e.message, true));
     }
 
     function buildStateFilter(){
@@ -315,6 +350,23 @@
       const state = $('stateFilter').value;
       const qa = $('qaFilter').value;
       list.innerHTML = '';
+
+      if(mode === 'drafts'){
+        if(!draftsLoaded){ $('summary').textContent = 'Loading drafts…'; return; }
+        const shown = drafts.filter(d => matchesQueryText([townLabel(d), d.slug].join(' ')));
+        $('summary').textContent = `${drafts.length} draft${drafts.length === 1 ? '' : 's'} waiting. Publish sends all of them.`;
+        if(!shown.length){ list.innerHTML = `<div class="muted">${drafts.length ? 'No drafts match.' : 'No drafts waiting.'}</div>`; return; }
+        shown.forEach(d=>{
+          const btn = document.createElement('button');
+          btn.className = currentFile===d.file ? 'active' : '';
+          btn.innerHTML = `<span class="town-title">${esc(townLabel(d))}</span><span class="count">${d.factCount} facts</span>`;
+          btn.onclick = ()=>loadTown(d.file).catch(e => showStatus(e.message, true));
+          list.appendChild(btn);
+        });
+        return;
+      }
+      if(mode === 'problems' && !(townsLoaded && problemsLoaded)){ $('summary').textContent = 'Loading the problem queue. This takes about 30 seconds…'; return; }
+      if(mode === 'all' && !townsLoaded){ $('summary').textContent = 'Loading towns…'; return; }
 
       if(mode === 'problems'){
         const visible = problemFacts.filter(f => {
@@ -381,6 +433,7 @@
 
       $('subtitle').textContent = `${currentFile} · ${facts.length} facts`;
       $('addFactBtn').style.display = 'inline-block';
+      $('discardDraftBtn').style.display = currentTownPayload.isDraft ? 'inline-block' : 'none';
       $('resyncKokoroBtn').style.display = 'inline-block';
       const el = $('facts');
       el.innerHTML = '';
@@ -662,6 +715,25 @@
       } catch(e){ showStatus(e.message, true); }
     }
 
+    $('discardDraftBtn').onclick = async ()=>{
+      const file = currentFile;
+      if(!file || !confirm(`Discard the draft ${file}? It won't be published. The file is kept in discarded-drafts on the Pi.`)) return;
+      try{
+        await api('/api/draft/discard', {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ file })
+        });
+        currentFile = null;
+        currentTownPayload = null;
+        $('title').textContent = 'Select a town or problem fact';
+        $('subtitle').textContent = '';
+        $('facts').innerHTML = '';
+        ['addFactBtn','resyncKokoroBtn','discardDraftBtn'].forEach(id => $(id).style.display = 'none');
+        showStatus('Draft discarded.');
+        await loadAll();
+      } catch(e){ showStatus(e.message, true); }
+    };
+
     $('addFactBtn').onclick = async ()=>{
       if(!currentFile) return;
       const text = prompt('New fact text:');
@@ -727,6 +799,7 @@
       $('title').textContent = data.region || currentLmFile;
       $('subtitle').textContent = `${currentLmFile} · ${(data.landmarks||[]).length} landmarks`;
       $('addFactBtn').style.display = 'none';
+      $('discardDraftBtn').style.display = 'none';
       $('resyncKokoroBtn').style.display = 'none';
       const el = $('facts');
       el.innerHTML = '';
@@ -835,9 +908,9 @@
       const isBridges = m === 'bridges';
       const isLandmarks = m === 'landmarks';
       const hideStd = isBridges || isLandmarks;
-      document.querySelector('.filters .row').style.display = hideStd ? 'none' : '';
+      document.querySelector('.filters .row').style.display = hideStd || m === 'drafts' ? 'none' : '';
       $('refreshBtn').style.display = hideStd ? 'none' : '';
-      $('gitBtn').style.display = hideStd ? 'none' : '';
+      $('gitBtn').style.display = hideStd || m === 'drafts' ? 'none' : '';
       $('bridgeFilters').style.display = isBridges ? 'block' : 'none';
       if (isBridges) $('summary').textContent = '';
     }
@@ -956,6 +1029,7 @@
       $('title').textContent = candidate.label;
       $('subtitle').textContent = `${candidate.wikidataQid} · ${candidate.id}`;
       $('addFactBtn').style.display = 'none';
+      $('discardDraftBtn').style.display = 'none';
       $('resyncKokoroBtn').style.display = 'none';
       const decision = candidate.decision || 'undecided';
       const thumb = extractData?.thumbnail
@@ -1207,22 +1281,14 @@
     // ── Tab handlers ───────────────────────────────────────────────────────────
 
     function setActiveTab(id) {
-      ['tabProblems','tabAll','tabLandmarks','tabBridges'].forEach(t => $(t).classList.remove('active'));
+      ['tabDrafts','tabProblems','tabAll','tabLandmarks','tabBridges'].forEach(t => $(t).classList.remove('active'));
       $(id).classList.add('active');
     }
 
-    $('tabProblems').onclick = () => {
-      mode = 'problems';
-      setActiveTab('tabProblems');
-      setFiltersForMode('problems');
-      renderList();
-    };
-    $('tabAll').onclick = () => {
-      mode = 'all';
-      setActiveTab('tabAll');
-      setFiltersForMode('all');
-      renderList();
-    };
+    $('tabDrafts').onclick = () => openTab('drafts', 'tabDrafts');
+    window.addEventListener('hashchange', () => { if (location.hash === '#drafts') openTab('drafts', 'tabDrafts'); });
+    $('tabProblems').onclick = () => openTab('problems', 'tabProblems');
+    $('tabAll').onclick = () => openTab('all', 'tabAll');
     $('tabLandmarks').onclick = () => {
       mode = 'landmarks';
       setActiveTab('tabLandmarks');
@@ -1632,7 +1698,8 @@
       };
     }
 
-    loadAll().catch(e=>showStatus(e.message, true));
+    if (location.hash === '#drafts') openTab('drafts', 'tabDrafts');
+    else loadAll().catch(e=>showStatus(e.message, true));
   </script>
 </body>
 </html>

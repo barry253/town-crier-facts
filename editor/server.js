@@ -184,6 +184,12 @@ function resolveFactFilePath(file) {
   return factsPath;
 }
 
+// A draft exists only in town-facts-lab's output/, not yet in facts/.
+function isDraftFile(file) {
+  validateFactFileName(file);
+  return !reviewMode && !fs.existsSync(path.join(factsDir, file)) && fs.existsSync(path.join(labOutputDir, file));
+}
+
 function readFactFile(file) {
   const fullPath = resolveFactFilePath(file);
   return JSON.parse(fs.readFileSync(fullPath, 'utf8'));
@@ -194,7 +200,9 @@ function writeFactFile(file, json) {
   fs.writeFileSync(fullPath, JSON.stringify(json, null, 2) + '\n');
 }
 
-function rebuildIndex() {
+function rebuildIndex(file) {
+  // facts-index.json lists published towns only, so a draft edit can't change it.
+  if (file && isDraftFile(file)) return 'skipped (draft)';
   // build-index.js hardcodes repoRoot/facts + repoRoot/facts-index.json, so
   // it must never run against a FACTS_DIR review instance — it would rebuild
   // the production index, not anything scoped to this review directory.
@@ -351,7 +359,40 @@ app.get('/api/town/:file', (req, res) => {
   const file = req.params.file;
   const town = loadIndex().find((item) => item.file === file) || null;
   const json = readFactFile(file);
-  res.json({ town, json, facts: summarizeFacts(file, town, json) });
+  res.json({ town, json, facts: summarizeFacts(file, town, json), isDraft: isDraftFile(file) });
+});
+
+app.get('/api/drafts', (req, res) => {
+  if (reviewMode) return res.json([]);
+  const published = new Set(fs.readdirSync(factsDir));
+  const drafts = fs.readdirSync(labOutputDir)
+    .filter((file) => file.endsWith('.json') && !published.has(file))
+    .map((file) => {
+      const slug = file.replace(/\.json$/, '');
+      try {
+        const full = path.join(labOutputDir, file);
+        const json = JSON.parse(fs.readFileSync(full, 'utf8'));
+        return { file, slug, place: json.place || '', town: json.town || '', state: json.state || json.region || '', factCount: (json.facts || []).length, savedAt: fs.statSync(full).mtimeMs };
+      } catch (error) {
+        return { file, slug, place: `${slug} (unreadable)`, factCount: 0, savedAt: 0 };
+      }
+    });
+  drafts.sort((a, b) => b.savedAt - a.savedAt);
+  res.json(drafts);
+});
+
+// Moves the draft out of output/, so Publish skips it. The file is kept.
+app.post('/api/draft/discard', (req, res) => {
+  if (blockInReviewMode(res)) return;
+  const { file } = req.body || {};
+  if (!isDraftFile(file)) throw new Error('Not an unpublished draft');
+  if (publishInProgress || townActionInProgress) throw new Error('A publish or draft is running. Try again when it finishes.');
+  const discardedDir = path.join(labRoot, 'discarded-drafts');
+  fs.mkdirSync(discardedDir, { recursive: true });
+  let target = path.join(discardedDir, file);
+  if (fs.existsSync(target)) target = path.join(discardedDir, file.replace(/\.json$/, `.${Date.now()}.json`));
+  fs.renameSync(path.join(labOutputDir, file), target);
+  res.json({ ok: true, movedTo: target });
 });
 
 app.get('/api/problem-facts', (req, res) => {
@@ -381,7 +422,7 @@ app.post('/api/fact/save', (req, res) => {
   json.facts[factIndex].sourceLabels = Array.isArray(sourceLabels) ? sourceLabels.map(String).filter(Boolean) : [];
   if (review && typeof review === 'object') json.facts[factIndex].review = review;
   writeFactFile(file, json);
-  const rebuild = rebuildIndex();
+  const rebuild = rebuildIndex(file);
   res.json({ ok: true, rebuild });
 });
 
@@ -397,7 +438,7 @@ app.post('/api/fact/review', (req, res) => {
     ...(notes ? { notes } : {}),
   };
   writeFactFile(file, json);
-  const rebuild = rebuildIndex();
+  const rebuild = rebuildIndex(file);
   res.json({ ok: true, rebuild });
 });
 
@@ -409,7 +450,7 @@ app.post('/api/fact/delete', (req, res) => {
   json.facts.splice(factIndex, 1);
   json.facts.forEach((fact, index) => { fact.id = index + 1; });
   writeFactFile(file, json);
-  const rebuild = rebuildIndex();
+  const rebuild = rebuildIndex(file);
   res.json({ ok: true, rebuild });
 });
 
@@ -422,7 +463,7 @@ app.post('/api/fact/reorder', (req, res) => {
   if (new Set(order).size !== json.facts.length) throw new Error('Order must be a permutation of fact indices');
   json.facts = order.map(i => json.facts[i]);
   writeFactFile(file, json);
-  const rebuild = rebuildIndex();
+  const rebuild = rebuildIndex(file);
   res.json({ ok: true, rebuild });
 });
 
@@ -438,7 +479,7 @@ app.post('/api/fact/add', (req, res) => {
     review: { status: 'approved', reviewedAt: new Date().toISOString().slice(0, 10), reviewedBy: 'Barry' },
   });
   writeFactFile(file, json);
-  const rebuild = rebuildIndex();
+  const rebuild = rebuildIndex(file);
   res.json({ ok: true, rebuild });
 });
 
@@ -949,7 +990,7 @@ async function fetchWikiFullText(title) {
   try {
     const url = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=true&titles=${encodeURIComponent(title)}&format=json&formatversion=2`;
     const r = await fetch(url, {
-      headers: { 'User-Agent': 'TownCrier-Pi/1.0 (barry253@gmail.com)' },
+      headers: { 'User-Agent': 'TownCrier-Pi/1.0 (https://towncrierapp.com)' },
       signal: AbortSignal.timeout(15000),
     });
     if (!r.ok) return '';
@@ -1006,7 +1047,7 @@ app.get('/api/bridges/candidate/:qid/extract', async (req, res) => {
   try {
     const encoded = encodeURIComponent(c.wikipediaTitle.replace(/ /g, '_'));
     const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encoded}`, {
-      headers: { 'User-Agent': 'TownCrier-Pi/1.0 (barry253@gmail.com)' },
+      headers: { 'User-Agent': 'TownCrier-Pi/1.0 (https://towncrierapp.com)' },
     });
     if (r.ok) {
       const data = await r.json();
@@ -1116,7 +1157,7 @@ app.post('/api/image/save', (req, res) => {
   }
 
   writeFactFile(file, json);
-  const rebuild = rebuildIndex();
+  const rebuild = rebuildIndex(file);
   res.json({ ok: true, rebuild });
 });
 
