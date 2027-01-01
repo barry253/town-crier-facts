@@ -280,6 +280,14 @@ function blockInReviewMode(res) {
   return false;
 }
 
+function wikipediaUrlOf(json) {
+  if (!Array.isArray(json.sources)) return null;
+  const wikiSrc = json.sources.find(s => s && /wikipedia/i.test(s.label || ''));
+  if (wikiSrc && wikiSrc.url) return wikiSrc.url;
+  const anyWiki = json.sources.find(s => s && /en\.wikipedia\.org\/wiki\//.test(s.url || ''));
+  return anyWiki ? anyWiki.url : null;
+}
+
 function buildImageMetaCache() {
   const cache = new Map();
   try {
@@ -287,21 +295,12 @@ function buildImageMetaCache() {
     for (const file of files) {
       try {
         const json = JSON.parse(fs.readFileSync(path.join(factsDir, file), 'utf8'));
-        let wikipediaUrl = null;
-        if (Array.isArray(json.sources)) {
-          const wikiSrc = json.sources.find(s => s && /wikipedia/i.test(s.label || ''));
-          if (wikiSrc && wikiSrc.url) wikipediaUrl = wikiSrc.url;
-          else {
-            const anyWiki = json.sources.find(s => s && /en\.wikipedia\.org\/wiki\//.test(s.url || ''));
-            if (anyWiki) wikipediaUrl = anyWiki.url;
-          }
-        }
         cache.set(file, {
           hasImage: !!json.imageUrl,
           imageSource: json.imageSource || null,
           imageUrl: json.imageUrl || null,
           imageFocus: json.imageFocus || null,
-          wikipediaUrl,
+          wikipediaUrl: wikipediaUrlOf(json),
         });
       } catch { /* skip unreadable files */ }
     }
@@ -1253,6 +1252,7 @@ app.get('/api/images/list', (req, res) => {
     imageFocus: meta.imageFocus,
     wikipediaUrl: meta.wikipediaUrl || null,
     processState,
+    suggestion: processState === 'no_image' ? currentSuggestion(town.file.replace(/\.json$/, ''), meta.wikipediaUrl) : null,
   }));
 
   res.json({ total, page, pageSize, totalPages, stateCounts, items });
@@ -1286,16 +1286,184 @@ app.post('/api/image/reset-focus', (req, res) => {
   } catch (e) { res.status(500).json({ ok:false, error:String(e) }); }
 });
 
-app.post('/api/image/suggest', (req, res) => {
+// Image suggestions: saved so they survive a page reload, and made one at a time
+// (the Pi is short on memory). Suggesting only looks up Wikimedia; it never changes facts.
+const SUGGESTIONS_PATH = process.env.IMAGE_SUGGESTIONS_PATH || path.join(labRoot, 'image-pipeline', 'image-suggestions.json');
+let suggestions = null; // { [slug]: { wikipediaUrl, at, winner, winnerAttribution, wikipediaTitle, candidateCount, error } }
+let suggestChain = Promise.resolve();
+const suggestJob = { running: false, stopRequested: false, total: 0, done: 0, found: 0, none: 0, failed: 0, current: null, startedAt: null, finishedAt: null, error: null };
+
+function loadSuggestions() {
+  if (!suggestions) {
+    try { suggestions = JSON.parse(fs.readFileSync(SUGGESTIONS_PATH, 'utf8')); }
+    catch (e) {
+      if (e.code !== 'ENOENT') console.error('image suggestions unreadable, starting empty:', e.message);
+      suggestions = {};
+    }
+  }
+  return suggestions;
+}
+
+function saveSuggestions() {
+  const tmp = `${SUGGESTIONS_PATH}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(loadSuggestions(), null, 1));
+  fs.renameSync(tmp, SUGGESTIONS_PATH);
+}
+
+// A saved suggestion only counts while the town still has the same Wikipedia link.
+function currentSuggestion(slug, wikipediaUrl) {
+  const s = loadSuggestions()[slug];
+  return s && s.wikipediaUrl === (wikipediaUrl || null) ? s : null;
+}
+
+// The article's first "image" can be a video or a drawing: take the first real photo.
+// Also undo double-encoded names (%252C), which Wikimedia can't find.
+function pickPhoto(out) {
+  const urls = [out.winner, ...(Array.isArray(out.candidates) ? out.candidates : [])];
+  const url = urls.find((u) => typeof u === 'string' && /\.(jpe?g|png|webp|tiff?)(?=$|[?&])/i.test(u));
+  if (!url) return null;
+  return url.replace(/(Special:Redirect\/file\/)([^?&]+)/, (all, head, name) => {
+    if (!/%25[0-9a-f]{2}/i.test(name)) return all;
+    try { return head + encodeURIComponent(decodeURIComponent(decodeURIComponent(name))); } catch { return all; }
+  });
+}
+
+function runLabScript(script, arg) {
+  return new Promise((resolve, reject) => {
+    // Own process group, so a timeout stops npx and the script it started.
+    const proc = spawn('npx', ['tsx', script, arg], { cwd: labRoot, detached: true });
+    let stdout = '', stderr = '', timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      try { process.kill(-proc.pid, 'SIGKILL'); } catch {}
+    }, 90000);
+    proc.stdout.on('data', (d) => { stdout += d; });
+    proc.stderr.on('data', (d) => { stderr += d; });
+    proc.on('error', (e) => { clearTimeout(timer); reject(e); });
+    proc.on('close', (code) => {
+      clearTimeout(timer);
+      if (timedOut) return reject(new Error('Lookup took longer than 90 seconds'));
+      if (code !== 0) return reject(new Error((stderr || stdout || `exit ${code}`).slice(0, 300)));
+      try { resolve(JSON.parse(stdout.trim().split('\n').pop())); }
+      catch { reject(new Error('Lookup returned no readable result')); }
+    });
+  });
+}
+
+// One lookup at a time, whether it comes from a card or from "Suggest all".
+function suggestTown(slug, wikipediaUrl) {
+  const run = suggestChain.then(async () => {
+    const rec = { wikipediaUrl: wikipediaUrl || null, at: new Date().toISOString() };
+    try {
+      const out = await runLabScript('scripts/suggestTownImage.ts', slug);
+      const winner = pickPhoto(out);
+      let credit = winner === out.winner ? out.winnerAttribution : null;
+      if (winner && !credit) {
+        try {
+          const a = await runLabScript('scripts/resolveAttribution.ts', winner);
+          if (a.ok) credit = { author: a.author, license: a.license, sourceUrl: a.sourceUrl };
+        } catch { /* the card then warns that no license was found */ }
+      }
+      Object.assign(rec, {
+        winner,
+        winnerAttribution: credit || null,
+        wikipediaTitle: out.wikipediaTitle || null,
+        candidateCount: Array.isArray(out.candidates) ? out.candidates.length : 0,
+      });
+    } catch (e) { rec.error = e.message; }
+    loadSuggestions()[slug] = rec;
+    saveSuggestions();
+    return rec;
+  });
+  suggestChain = run.catch(() => {});
+  return run;
+}
+
+// Reads only the towns logged as having no photo: re-reading every facts file
+// (getImageMetaCache) can block the editor for over 30 seconds on the Pi.
+async function townsMissingImages() {
+  const pstate = getProcessState(true);
+  const missing = [];
+  let read = 0;
+  for (const { file } of loadIndex()) {
+    const slug = file.replace(/\.json$/, '');
+    const status = pstate.get(slug);
+    if (status !== 'no_image' && status !== 'error') continue;
+    if (++read % 100 === 0) await new Promise((r) => setImmediate(r)); // let the editor answer
+    try {
+      const json = readFactFile(file);
+      if (!json.imageUrl) missing.push({ slug, wikipediaUrl: wikipediaUrlOf(json) });
+    } catch { /* skip unreadable files, as the list does */ }
+  }
+  return missing;
+}
+
+async function runSuggestAll() {
+  try {
+    const missing = await townsMissingImages();
+    const withLink = missing.filter((t) => t.wikipediaUrl);
+    // Skip towns that already have an answer for their current link; retry failures.
+    const todo = withLink.filter((t) => { const s = currentSuggestion(t.slug, t.wikipediaUrl); return !s || s.error; });
+    Object.assign(suggestJob, { preparing: false, total: todo.length, noLink: missing.length - withLink.length });
+    for (const t of todo) {
+      if (suggestJob.stopRequested) break;
+      suggestJob.current = t.slug;
+      const rec = await suggestTown(t.slug, t.wikipediaUrl);
+      suggestJob.done++;
+      if (rec.error) suggestJob.failed++;
+      else if (rec.winner) suggestJob.found++;
+      else suggestJob.none++;
+    }
+  } catch (e) {
+    console.error('suggest all stopped:', e);
+    suggestJob.error = e.message;
+  } finally {
+    suggestJob.running = false;
+    suggestJob.current = null;
+    suggestJob.finishedAt = new Date().toISOString();
+  }
+}
+
+app.post('/api/image/suggest-all', (req, res) => {
+  if (blockInReviewMode(res)) return;
+  if (suggestJob.running) return res.json({ ok: true, job: suggestJob });
+  Object.assign(suggestJob, {
+    running: true, preparing: true, stopRequested: false, total: 0, done: 0, found: 0, none: 0, failed: 0,
+    current: null, startedAt: new Date().toISOString(), finishedAt: null, error: null, noLink: 0,
+  });
+  runSuggestAll();
+  res.json({ ok: true, job: suggestJob });
+});
+
+app.post('/api/image/suggest-all/stop', (req, res) => {
+  if (suggestJob.running) suggestJob.stopRequested = true;
+  res.json({ ok: true, job: suggestJob });
+});
+
+app.get('/api/image/suggest-all', (req, res) => {
+  res.json({ ok: true, job: suggestJob });
+});
+
+app.post('/api/image/suggestions', (req, res) => {
+  const files = Array.isArray(req.body?.files) ? req.body.files.slice(0, 500) : [];
+  const found = {};
+  for (const file of files) {
+    const s = loadSuggestions()[String(file).replace(/\.json$/, '')];
+    if (s) found[file] = s;
+  }
+  res.json({ ok: true, job: suggestJob, suggestions: found });
+});
+
+app.post('/api/image/suggest', async (req, res) => {
   if (blockInReviewMode(res)) return;
   try {
     const { file } = req.body || {};
     if (!file) return res.status(400).json({ ok:false, error:'missing file' });
+    const json = readFactFile(file); // rejects bad names and missing files
     const slug = file.replace(/\.json$/, '');
-    const r = spawnSync('npx', ['tsx', 'scripts/suggestTownImage.ts', slug], { cwd: labRoot, encoding:'utf8', maxBuffer: 10*1024*1024, timeout: 90000 });
-    if (r.status !== 0) return res.status(500).json({ ok:false, error: (r.stderr||'').slice(0,300) });
-    const out = JSON.parse((r.stdout||'').trim().split('\n').pop());
-    res.json({ ok:true, ...out });
+    const rec = await suggestTown(slug, wikipediaUrlOf(json));
+    if (rec.error) return res.status(500).json({ ok:false, error: rec.error });
+    res.json({ ok:true, suggestion: rec });
   } catch (e) { res.status(500).json({ ok:false, error:String(e) }); }
 });
 

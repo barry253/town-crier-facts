@@ -115,12 +115,25 @@ button:disabled { opacity: 0.4; cursor: default; }
 .url-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .url-row input { flex: 1; min-width: 150px; font-size: 12px; padding: 3px 6px; }
 
-.win-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.win { display: flex; flex-direction: column; gap: 6px; }
 .win-thumb {
-  width: 56px; height: 56px; object-fit: cover;
-  border-radius: 4px; border: 1px solid var(--border); flex-shrink: 0;
+  width: 100%; height: 190px; object-fit: contain; background: #000; cursor: zoom-in;
+  border-radius: 4px; border: 1px solid var(--border);
 }
-.win-info { font-size: 12px; color: var(--muted); }
+.win-info { font-size: 12px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.win-info a { color: var(--blue); }
+.win-warn { font-size: 12px; color: var(--accent); }
+
+#lightbox {
+  display: none; position: fixed; inset: 0; z-index: 200; padding: 16px;
+  background: rgba(0,0,0,.92); flex-direction: column; align-items: center; gap: 10px;
+}
+#lightbox.open { display: flex; }
+#lb-img { flex: 1 1 0; min-height: 0; max-width: 100%; object-fit: contain; cursor: zoom-out; }
+#lb-cap { max-width: 800px; text-align: center; }
+#lb-title { font-weight: 600; margin-bottom: 4px; }
+#lb-btns { display: flex; gap: 10px; }
+#lb-btns button { padding: 8px 18px; }
 
 .wiki-lnk { color: var(--blue); font-size: 12px; text-decoration: none; }
 .wiki-lnk:hover { text-decoration: underline; }
@@ -158,6 +171,7 @@ button:disabled { opacity: 0.4; cursor: default; }
   <label>Search</label>
   <input type="text" id="f-search" placeholder="town name" style="width:130px">
   <button class="btn-p" id="apply-btn">Apply</button>
+  <button class="btn-p" id="suggest-all-btn">Suggest all</button>
   <button id="refresh-btn" title="Refresh cache">Refresh</button>
   <button id="publishBtn" class="btn-p">Publish to CDN</button>
   <label>Per page</label>
@@ -170,6 +184,14 @@ button:disabled { opacity: 0.4; cursor: default; }
 </div>
 
 <div id="publishLog" style="display:none;background:#0a0c10;border:1px solid #2a2f3a;border-radius:8px;padding:10px;margin:8px 16px;font-family:monospace;font-size:12px;max-height:300px;overflow:auto;color:#e6e6e6"></div>
+
+<div id="job-bar" role="status" style="display:none;padding:8px 16px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--border)"></div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Larger photo">
+  <img id="lb-img" alt="">
+  <div id="lb-cap"><div id="lb-title"></div><div id="lb-info" class="win-info"></div><div id="lb-warn" class="win-warn"></div></div>
+  <div id="lb-btns"><button id="lb-accept" class="btn-g">Accept</button><button id="lb-close">Close</button></div>
+</div>
 
 <div class="pgbar top">
   <button id="prev-t">Prev</button>
@@ -245,6 +267,8 @@ function syncPg() {
 }
 
 function goPage(p) {
+  // Accepted towns leave the "No image" list, so the next ones move up onto this page.
+  if (p > S.page && S.accepted && S.filter === 'no_image') p = S.page;
   S.page = Math.max(1, Math.min(S.totalPages, p));
   loadList();
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -254,6 +278,7 @@ function goPage(p) {
 ['next-t','next-b'].forEach(function(id) { byId(id).onclick = function() { goPage(S.page + 1); }; });
 
 function loadList(refresh) {
+  S.accepted = 0;
   byId('loading').style.display = 'block';
   byId('grid').style.display = 'none';
   byId('pg-bot').style.display = 'none';
@@ -298,6 +323,7 @@ function makeCard(item) {
 
   var card = mk('div', 'card');
   card.dataset.file = item.file;
+  card._item = item;
 
   var hdr  = mk('div', 'card-hdr');
   var meta = mk('div');
@@ -341,6 +367,9 @@ function appendImgSection(card, item) {
   portrait.style.backgroundPosition = (fx0*100) + '% ' + (fy0*100) + '%';
   var plbl = mk('span', 'portrait-lbl'); plbl.textContent = '9:19.5';
   portrait.appendChild(plbl);
+  portrait.style.cursor = 'zoom-in';
+  portrait.title = 'Click to see it larger';
+  portrait.onclick = function() { openLightbox(item, item.imageUrl, null, null); };
 
   var wrap = mk('div', 'img-wrap');
   wrap.dataset.file = item.file;
@@ -499,38 +528,21 @@ function appendNoImgSection(card, item) {
   var actRow = mk('div', 'actions');
   var sugBtn = mk('button', 'btn-s');
   sugBtn.textContent = 'Suggest image';
+  var sugBox = mk('div');
+  sec.appendChild(sugBox);
+  card._showSuggestion = function(s) { showSuggestion(item, s, sugBox, sugBtn, fb); };
   sugBtn.onclick = function() {
     sugBtn.disabled = true;
     sugBtn.innerHTML = '';
     sugBtn.appendChild(mkSpin());
     sugBtn.appendChild(document.createTextNode('Suggesting...'));
+    fb.textContent = '';
     doPost('/api/image/suggest', { file: item.file }).then(function(d) {
-      sugBtn.style.display = 'none';
-      if (d.winner) {
-        var winRow = mk('div', 'win-row');
-        var thumb = document.createElement('img');
-        thumb.className = 'win-thumb'; thumb.src = d.winner; thumb.alt = '';
-        var info = mk('div', 'win-info');
-        info.textContent = d.candidates ? d.candidates + ' candidates' : 'Found';
-        var accBtn = mk('button', 'btn-g btn-s');
-        accBtn.textContent = 'Accept';
-        accBtn.onclick = function() { doBuild(item.file, d.winner, accBtn, fb, d.winnerAttribution || null); };
-        winRow.appendChild(thumb);
-        winRow.appendChild(info);
-        winRow.appendChild(accBtn);
-        sec.insertBefore(winRow, actRow);
-      } else {
-        setFb(fb, 'No candidates found', 'err');
-        sugBtn.style.display = '';
-        sugBtn.disabled = false;
-        sugBtn.textContent = 'Suggest image';
-      }
+      card._showSuggestion(d.suggestion);
     }).catch(function(e) {
       setFb(fb, 'Error: ' + e.message, 'err');
-      sugBtn.style.display = '';
-      sugBtn.disabled = false;
       sugBtn.textContent = 'Suggest image';
-    });
+    }).finally(function() { sugBtn.disabled = false; });
   };
   actRow.appendChild(sugBtn);
   actRow.appendChild(fb);
@@ -574,7 +586,147 @@ function appendNoImgSection(card, item) {
   sec.appendChild(urlRow);
 
   card.appendChild(sec);
+  if (item.suggestion) card._showSuggestion(item.suggestion);
 }
+
+// Small copy for the card. Wikimedia resizes these addresses itself.
+function thumbUrl(url) { return url.replace(/&width=\d+$/, '&width=640'); }
+
+function photoPageUrl(s) {
+  var a = s.winnerAttribution;
+  if (a && /^https:\/\//.test(a.sourceUrl || '')) return a.sourceUrl;
+  var m = s.winner.match(/Special:Redirect\/file\/([^?&]+)/);
+  return m ? 'https://commons.wikimedia.org/wiki/File:' + m[1] : s.winner;
+}
+
+function plain(v) { return new DOMParser().parseFromString(v || '', 'text/html').body.textContent.trim(); }
+function squash(v) {
+  return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/\bsaint\b/g, 'st').replace(/[^a-z0-9]/g, '');
+}
+
+function suggestionWarnings(item, s) {
+  var w = [], title = (s.wikipediaTitle || '').replace(/_/g, ' ');
+  if (/\(disambiguation\)/i.test(title)) w.push('The article is a list of places with this name');
+  else if (squash(title).indexOf(squash(item.town)) < 0) w.push('The article name does not match the town');
+  if (!s.winnerAttribution || !s.winnerAttribution.license) w.push('No license found');
+  return w;
+}
+
+function fillInfo(box, s) {
+  box.textContent = '';
+  function link(label, text, href) {
+    var row = mk('div'), a = document.createElement('a');
+    row.textContent = label;
+    a.href = href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = text + ' \u2197';
+    row.appendChild(a); box.appendChild(row);
+  }
+  if (s.wikipediaTitle) link('Article: ', s.wikipediaTitle.replace(/_/g, ' '), 'https://en.wikipedia.org/wiki/' + encodeURIComponent(s.wikipediaTitle.replace(/ /g, '_')));
+  var page = photoPageUrl(s), name = page;
+  try { name = decodeURIComponent(page.split('/').pop()).replace(/^File:/, '').replace(/_/g, ' '); } catch (e) { /* show it undecoded */ }
+  link('Photo: ', name, page);
+  var at = s.winnerAttribution || {};
+  var row = mk('div');
+  row.textContent = 'By ' + (plain(at.author) || 'unknown') + ' \u00b7 ' + (plain(at.license) || 'license unknown');
+  box.appendChild(row);
+}
+
+function showSuggestion(item, s, box, sugBtn, fb) {
+  box.textContent = '';
+  if (s.error) { setFb(fb, 'Error: ' + s.error, 'err'); sugBtn.textContent = 'Try again'; return; }
+  if (!s.winner || !/^https:\/\//.test(s.winner)) { setFb(fb, 'No photo found in the article', 'err'); sugBtn.textContent = 'Try again'; return; }
+  fb.textContent = '';
+  sugBtn.textContent = 'Suggest again';
+  var win = mk('div', 'win');
+  var thumb = document.createElement('img');
+  thumb.className = 'win-thumb'; thumb.loading = 'lazy'; thumb.alt = 'Suggested photo for ' + item.town;
+  thumb.title = 'Click to see it larger';
+  thumb.onerror = function() {
+    thumb.onerror = function() { setFb(fb, 'This photo will not load', 'err'); };
+    thumb.src = s.winner;
+  };
+  thumb.src = thumbUrl(s.winner);
+  var info = mk('div', 'win-info');
+  fillInfo(info, s);
+  var accBtn = mk('button', 'btn-g btn-s');
+  accBtn.textContent = 'Accept';
+  accBtn.onclick = function() { doBuild(item.file, s.winner, accBtn, fb, s.winnerAttribution || null); };
+  thumb.onclick = function() { openLightbox(item, s.winner, s, accBtn); };
+  win.appendChild(thumb);
+  win.appendChild(info);
+  suggestionWarnings(item, s).forEach(function(t) {
+    var w = mk('div', 'win-warn'); w.textContent = '\u26a0 ' + t; win.appendChild(w);
+  });
+  var row = mk('div', 'actions'); row.appendChild(accBtn); win.appendChild(row);
+  box.appendChild(win);
+}
+
+var lbReturnFocus = null;
+function openLightbox(item, url, s, accBtn) {
+  byId('lb-img').src = url;
+  byId('lb-img').alt = 'Photo for ' + item.town;
+  byId('lb-title').textContent = item.town + (item.state ? ', ' + item.state : '');
+  if (s) fillInfo(byId('lb-info'), s); else byId('lb-info').textContent = '';
+  byId('lb-warn').textContent = s ? suggestionWarnings(item, s).join(' \u00b7 ') : '';
+  byId('lb-accept').style.display = accBtn ? '' : 'none';
+  byId('lb-accept').onclick = function() { closeLightbox(); if (!accBtn.disabled) accBtn.click(); };
+  lbReturnFocus = document.activeElement;
+  byId('lightbox').classList.add('open');
+  byId('lb-close').focus();
+}
+function closeLightbox() {
+  byId('lightbox').classList.remove('open');
+  byId('lb-img').removeAttribute('src');
+  if (lbReturnFocus) lbReturnFocus.focus();
+}
+byId('lb-close').onclick = closeLightbox;
+byId('lb-img').onclick = closeLightbox;
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && byId('lightbox').classList.contains('open')) closeLightbox(); });
+
+// "Suggest all" runs on the Pi, so it carries on if this page is closed.
+var jobTimer = null;
+function renderJob(job) {
+  var btn = byId('suggest-all-btn'), bar = byId('job-bar');
+  btn.textContent = job.running ? (job.stopRequested ? 'Stopping...' : 'Stop') : 'Suggest all';
+  btn.disabled = !!(job.running && job.stopRequested);
+  btn.dataset.running = job.running ? '1' : '';
+  if (!job.startedAt) { bar.style.display = 'none'; return; }
+  var counts = job.found + ' with a photo, ' + job.none + ' with none' + (job.failed ? ', ' + job.failed + ' failed' : '');
+  var t;
+  if (job.running && job.preparing) t = 'Finding towns without a photo...';
+  else if (job.running) t = 'Suggesting ' + Math.min(job.done + 1, job.total) + ' of ' + job.total + (job.current ? ' (' + job.current + ')' : '') + '. So far: ' + counts + '. You can close this page.';
+  else if (!job.total) t = 'Every town with a Wikipedia link already has its suggestion.';
+  else t = (job.done < job.total ? 'Stopped after ' + job.done + ' of ' + job.total : 'Finished ' + job.total + ' towns') + ': ' + counts + '.';
+  if (job.error) t += ' Error: ' + job.error;
+  if (!job.running && job.noLink) t += ' ' + job.noLink + ' towns have no Wikipedia link, so paste a photo address for those.';
+  bar.textContent = t;
+  bar.style.display = 'block';
+}
+function pollJob() {
+  clearTimeout(jobTimer);
+  var cards = Array.prototype.filter.call(document.querySelectorAll('.card'), function(c) { return c._showSuggestion; });
+  doPost('/api/image/suggestions', { files: cards.map(function(c) { return c.dataset.file; }) }).then(function(d) {
+    cards.forEach(function(c) {
+      var s = d.suggestions[c.dataset.file];
+      var old = c._item.suggestion;
+      if (s && s.wikipediaUrl === c._item.wikipediaUrl && (!old || old.at !== s.at)) { c._item.suggestion = s; c._showSuggestion(s); }
+    });
+    renderJob(d.job);
+    if (d.job.running) jobTimer = setTimeout(pollJob, 3000);
+  }).catch(function() { jobTimer = setTimeout(pollJob, 10000); });
+}
+byId('suggest-all-btn').onclick = function() {
+  var stop = this.dataset.running === '1';
+  this.disabled = true;
+  doPost('/api/image/suggest-all' + (stop ? '/stop' : ''), {}).then(function(d) {
+    renderJob(d.job);
+    pollJob();
+  }).catch(function(e) {
+    byId('suggest-all-btn').disabled = false;
+    byId('job-bar').textContent = 'Error: ' + e.message;
+    byId('job-bar').style.display = 'block';
+  });
+};
 
 function appendUnprocessedSection(card, item) {
   var sec = mk('div');
@@ -593,9 +745,17 @@ function doBuild(file, imageUrl, btn, fb, attribution) {
   var body = { file: file };
   if (imageUrl) body.imageUrl = imageUrl;
   if (imageUrl && attribution && (attribution.author || attribution.license || attribution.sourceUrl)) body.imageAttribution = attribution;
-  doPost('/api/image/build', body).then(function() {
-    setFb(fb, 'built', 'ok');
-    setTimeout(function() { loadList(); }, 900);
+  doPost('/api/image/build', body).then(function(d) {
+    var out = d.result || {};
+    if (!out.r2Url || out.error) throw new Error(out.error || 'the photo was not built');
+    // Update only this card, so the other suggestions stay on the page.
+    var card = btn.closest('.card');
+    S.accepted = (S.accepted || 0) + 1;
+    card.replaceWith(makeCard(Object.assign({}, card._item, {
+      imageUrl: out.r2Url + '?v=' + Date.now(), // skip the browser's copy of an older photo
+      imageFocus: out.focusX != null ? { x: out.focusX, y: out.focusY } : null,
+      processState: 'has_image', suggestion: null
+    })));
   }).catch(function(e) {
     setFb(fb, 'Error: ' + e.message, 'err');
     btn.disabled = false;
@@ -680,6 +840,7 @@ async function loadStates() {
 
 loadStates();
 loadList();
+pollJob();
 </script>
 </body>
 </html>
